@@ -7,7 +7,7 @@ const BUILD = path.resolve(import.meta.dirname, "../build");
 const CONCURRENCY = 8;
 const ATTEMPTS = 3;
 const TIMEOUT = 15_000;
-const SKIPPED_HOSTS = new Set(["localhost", "127.0.0.1", "sveltenative.dev"]);
+const SKIPPED_HOSTS = new Set(["localhost", "127.0.0.1", "nativium.dev"]);
 const BROKEN = new Set([404, 410]);
 const LINK = /\s(?:href|src)="(https?:\/\/[^"]+)"/g;
 
@@ -56,7 +56,7 @@ async function request(url: string, method: "HEAD" | "GET"): Promise<number> {
   const response = await fetch(probeOf(url), {
     method,
     signal: AbortSignal.timeout(TIMEOUT),
-    headers: { "user-agent": "sveltenative.dev link check" },
+    headers: { "user-agent": "nativium.dev link check" },
   });
   await response.body?.cancel();
   return response.status;

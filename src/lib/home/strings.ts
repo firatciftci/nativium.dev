@@ -1,0 +1,27 @@
+export const strings = {
+  start: "Get started",
+  drawn_title: "HTML, CSS, and TypeScript drawn by UIKit and Android Views",
+  demo_title: "One app for the web, iOS, and Android",
+  source_title: "The whole app",
+  source_label: "Source files",
+  features_title: "The web platform you know",
+  frameworks_title: "Svelte, SvelteKit, Preact, or no framework",
+  status: "Nativium is in early development and not ready for use.",
+  platform_web: "Web",
+  platform_ios: "iOS",
+  platform_android: "Android",
+  frame_title: "The Daylight app running on this page",
+  shot_ios: "Daylight app on an iPhone showing the sun over the sea",
+  shot_android: "Daylight app on an Android phone showing the sun over the sea",
+  updates_title: "Get an email when it's ready",
+  email_label: "Email address",
+  sign_up: "Sign up",
+  signing_up: "Signing up…",
+  signed_up: "Check your inbox for a link to confirm your address.",
+  sign_up_failed: "Couldn't sign you up. Try again in a minute.",
+  footer_author: "Made by Firat Ciftci",
+  meta_description:
+    "Nativium runs apps written in HTML, CSS, and TypeScript as native iOS and Android apps and on the web, from one codebase.",
+  og_alt:
+    "The Nativium logo, a square frame that twists from green to copper, above the words: The mobile web platform, implemented natively.",
+};

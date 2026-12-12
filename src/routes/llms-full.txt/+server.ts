@@ -3,7 +3,7 @@ import { pages } from "#docs/pages";
 
 export const prerender = true;
 
-const sources = import.meta.glob<string>("/src/docs/**/*", {
+const sources = import.meta.glob<string>("/src/docs/**/*.{md,html,css,ts}", {
   query: "?raw",
   import: "default",
   eager: true,

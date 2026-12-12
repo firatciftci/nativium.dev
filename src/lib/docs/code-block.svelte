@@ -1,35 +1,34 @@
 <script lang="ts">
-  import type { Component, Snippet } from "svelte";
-  import { onMount } from "svelte";
-  import { pagePath, screenshots } from "./screenshots.ts";
+  import type { Snippet } from "svelte";
+  import { untrack } from "svelte";
+  import { example, pageState } from "./examples.ts";
+  import Stage from "./stage.svelte";
+  import { strings } from "./strings.ts";
 
   const {
     children,
     code,
     title,
     src,
-    module,
-  }: {
-    children: Snippet;
-    code: string;
-    title?: string;
-    src?: string;
-    module?: { default?: Component };
-  } = $props();
+  }: { children: Snippet; code: string; title?: string; src?: string } =
+    $props();
 
-  const file = $derived(
-    title ?? src?.replace(/#.*$/, "").slice(src.lastIndexOf("/") + 1),
-  );
-  const Example = $derived(module?.default);
-  const page = pagePath();
-  const natives = $derived(src == null ? [] : screenshots(page(), src));
-
-  let isMounted = $state(false);
-  let isCopied = $state(false);
-
-  onMount(() => {
-    isMounted = true;
+  const page = pageState();
+  const part = $derived(src == null ? null : example(page.path, src));
+  const shown = $derived(part == null ? null : page.files[part.stem]);
+  const isLead = untrack(() => {
+    if (part == null || page.files[part.stem] != null) return false;
+    page.files[part.stem] = part.extension;
+    return true;
   });
+  const order = $derived(
+    part?.files.toSorted(
+      (a, b) =>
+        Number(b.kind === part.extension) - Number(a.kind === part.extension),
+    ),
+  );
+
+  let isCopied = $state(false);
 
   async function copy(): Promise<void> {
     await navigator.clipboard.writeText(code);
@@ -40,59 +39,46 @@
   }
 </script>
 
-<div class="code-block">
-  {#if Example != null && natives.length > 0}
-    <div
-      role="region"
-      aria-label="Running example"
-      data-pagefind-ignore
-      class="examples"
-    >
-      <figure>
-        <div class="example">
-          <Example />
-        </div>
-        <figcaption>Web</figcaption>
-      </figure>
-      {#each natives as native (native.name)}
-        <figure>
-          <div class="example-shot">
-            <img
-              src={native.url}
-              srcset="{native.url} 2x"
-              alt="The example on {native.name}"
-            />
-          </div>
-          <figcaption>{native.name}</figcaption>
-        </figure>
-      {/each}
-    </div>
-  {:else if Example != null}
-    <div
-      role="region"
-      aria-label="Running example"
-      data-pagefind-ignore
-      class="example"
-    >
-      <Example />
-    </div>
-  {/if}
-  <div class="relative">
-    {#if file != null}
-      <div class="code-file">{file}</div>
-    {/if}
-    {#if isMounted}
+{#if part != null && isLead}
+  <Stage demo={part.demo} devices={part.devices} />
+  <div class="code-tabs" data-pagefind-ignore>
+    {#each order as file (file.kind)}
       <button
         type="button"
-        aria-label="Copy {file ?? 'code'}"
-        data-pagefind-ignore
-        class="absolute inset-e-2 inset-bs-1.5 rounded-md px-2 py-1 font-sans text-[13px] text-fg-3 transition-colors hover:bg-bg-3 hover:text-fg-1"
-        onclick={copy}
+        aria-pressed={file.kind === shown}
+        onclick={() => {
+          page.files[part.stem] = file.kind;
+        }}>{file.name}</button
       >
-        {isCopied ? "Copied" : "Copy"}
-      </button>
-      <span role="status" class="sr-only">{isCopied ? "Copied" : ""}</span>
-    {/if}
-    {@render children()}
+    {/each}
   </div>
+{/if}
+<div
+  class={["code", { "code-part": part != null }]}
+  hidden={part != null && part.extension !== shown}
+  data-pagefind-ignore={part == null ? undefined : ""}
+>
+  {#if title != null}
+    <div class="code-file">{title}</div>
+  {/if}
+  <button
+    type="button"
+    aria-label="{strings.copy} {title ?? ''}"
+    data-pagefind-ignore
+    class="code-copy"
+    onclick={copy}
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      {#if isCopied}
+        <path d="m5 12.5 4.5 4.5L19 7.5" />
+      {:else}
+        <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" />
+        <path
+          d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"
+        />
+      {/if}
+    </svg>
+  </button>
+  <span role="status" class="sr-only">{isCopied ? strings.copied : ""}</span>
+  {@render children()}
 </div>

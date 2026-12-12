@@ -9,7 +9,7 @@
         const apply = () => {
           let stored = null;
           try {
-            stored = localStorage.getItem("sveltenative:scheme");
+            stored = localStorage.getItem("nativium:scheme");
           } catch {}
           document.documentElement.dataset.scheme =
             stored === "light" || stored === "dark"

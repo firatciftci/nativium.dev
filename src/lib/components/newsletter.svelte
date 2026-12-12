@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { strings } from "#lib/home/strings.js";
+
   const ENDPOINT =
     "https://buttondown.com/api/emails/embed-subscribe/firatciftci";
 
@@ -10,7 +12,7 @@
   action={ENDPOINT}
   method="post"
   target="_blank"
-  class="mx-auto mbs-4 max-inline-140"
+  class="mbs-8"
   onsubmit={async (event) => {
     event.preventDefault();
     if (phase === "sending") return;
@@ -26,16 +28,10 @@
     }
   }}
 >
-  <label
-    for="{id}-email"
-    class="block text-xl/normal text-balance md:text-[22px]"
-  >
-    Leave your email, and you'll get a note when Svelte Native is ready to try.
-  </label>
   <input type="hidden" name="embed" value="1" />
   <input type="hidden" name="tag" value="sveltenative" />
   {#if phase !== "done"}
-    <div class="mbs-6 flex gap-2.5 max-sm:flex-col">
+    <div class="flex gap-3 max-sm:flex-col">
       <input
         id="{id}-email"
         type="email"
@@ -44,27 +40,31 @@
         autocomplete="email"
         spellcheck="false"
         placeholder="you@example.com"
+        aria-label={strings.email_label}
         aria-describedby="{id}-status"
-        class="appearance-none rounded-md border border-[hsl(220_8%_26%)] bg-bg-2 px-4 font-sans text-[17px] text-fg-1 transition-colors block-12 min-inline-0 placeholder:text-fg-4 hover:border-[hsl(220_8%_34%)] focus-visible:border-orange focus-visible:outline-none sm:flex-1"
+        class="flex-1 appearance-none rounded-lg border border-line bg-page/80 px-4 text-ink transition-colors block-12 min-inline-0 placeholder:text-muted hover:border-muted max-sm:flex-none"
       />
       <button
         type="submit"
         disabled={phase === "sending"}
         aria-busy={phase === "sending"}
-        class="rounded-md bg-orange px-5.5 font-sans text-base font-medium tracking-[0.04em] text-white uppercase transition-[background-color,scale] duration-150 block-12 hover:bg-[#ff5a24] active:scale-97 disabled:cursor-default disabled:opacity-70"
-        >{phase === "sending" ? "Signing up…" : "Sign up"}</button
+        class="rounded-lg bg-ink px-5 font-semibold text-page transition-opacity duration-150 block-12 hover:opacity-85 disabled:opacity-60"
+        >{phase === "sending" ? strings.signing_up : strings.sign_up}</button
       >
     </div>
   {/if}
-  <p id="{id}-status" role="status" class="mbs-3 min-block-6">
+  <p
+    id="{id}-status"
+    role="status"
+    class={[
+      "mbs-3 min-block-6",
+      { "text-lg font-medium text-ink": phase === "done" },
+    ]}
+  >
     {#if phase === "done"}
-      <span class="text-[22px] text-fg-1"
-        >Thanks. Check your inbox for a link to confirm your address.</span
-      >
+      {strings.signed_up}
     {:else if phase === "failed"}
-      <span class="font-sans text-[15px] text-fg-3"
-        >That didn't go through. Try again in a minute.</span
-      >
+      {strings.sign_up_failed}
     {/if}
   </p>
 </form>

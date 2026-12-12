@@ -7,12 +7,16 @@
   import type { PluginData } from "mdsvex";
   import type { Snippet } from "svelte";
   import { resolve } from "$app/paths";
-  import OnThisPage from "./on-this-page.svelte";
-  import { setPagePath } from "./screenshots.ts";
+  import { contents } from "#lib/contents.svelte.js";
+  import Chapter from "./chapter.svelte";
+  import { setPageState } from "./examples.ts";
+  import { strings } from "./strings.ts";
+  import Weave from "./weave.svelte";
 
   const {
     title,
-    section,
+    slug,
+    chapter,
     path,
     previous,
     next,
@@ -20,89 +24,115 @@
     children,
   }: {
     title: string;
-    section: string;
+    slug: string;
+    chapter: { title: string; pages: Array<{ slug: string; title: string }> };
     path: string;
-    previous: { slug: string; title: string } | null;
-    next: { slug: string; title: string } | null;
+    previous: { slug: string; title: string; weave: number } | null;
+    next: { slug: string; title: string; weave: number } | null;
     plugin_data?: PluginData;
     children: Snippet;
   } = $props();
 
   const headings = $derived(plugin_data?.toc?.headings ?? []);
 
-  setPagePath(() => path);
+  const files = $state<Record<string, string>>({});
+
+  setPageState({
+    get path() {
+      return path;
+    },
+    files,
+  });
 </script>
 
-<div class="flex">
-  <main
-    id="main"
-    class="flex-1 px-12 pbs-10 pbe-24 min-inline-0 max-md:px-4 max-md:pbs-10"
-  >
-    <article data-pagefind-body class="mx-auto max-inline-180">
-      <p
-        data-pagefind-ignore
-        class="mbe-2 font-sans text-[13px] font-medium tracking-[0.06em] text-fg-4 uppercase"
-      >
-        {section}
-      </p>
-      <h1
-        class="mbe-8 font-display text-[clamp(36px,calc(1.4rem+2vw),52px)] leading-[1.15] font-normal text-balance text-fg-1"
-      >
-        {title}
-      </h1>
-      <OnThisPage {headings} isAside={false} />
-      <div class="docs-content">
-        {@render children()}
-      </div>
+<div
+  class="mx-auto grid grid-cols-[15rem_minmax(0,1fr)] gap-x-[clamp(2.5rem,6vw,7rem)] px-5 max-inline-384 md:px-10 max-lg:grid-cols-1"
+>
+  <Chapter
+    title={chapter.title}
+    pages={chapter.pages}
+    current={slug}
+    {headings}
+  />
+  <main id="main" class="pbs-10 min-inline-0 max-md:pbs-6">
+    <article data-pagefind-body class="docs">
+      <h1 class="page-title">{title}</h1>
+      {@render children()}
     </article>
-    <div class="mx-auto mbs-16 max-inline-180">
+    <p class="mbs-16">
       <a
-        href="https://github.com/sveltenative/sveltenative/edit/main/documentation/docs/{path}"
-        class="inline-flex items-center gap-2 font-sans text-[15px] text-fg-3 no-underline transition-colors hover:text-fg-1"
+        href="https://github.com/firatciftci/nativium/edit/main/documentation/docs/{path}"
+        class="text-[0.9375rem] text-muted no-underline transition-colors hover:text-ink"
+        >{strings.edit_page}</a
       >
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          class="fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] block-4 inline-4"
-        >
-          <path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" />
-        </svg>
-        Edit this page on GitHub
-      </a>
-    </div>
-    <nav
-      aria-label="Previous and next pages"
-      class="mx-auto mbs-6 grid grid-cols-2 gap-4 border-bs border-bg-3 pbs-6 max-inline-180"
-    >
-      {#if previous != null}
-        <a
-          href={resolve("/docs/[slug]", { slug: previous.slug })}
-          rel="prev"
-          class="group flex flex-col gap-1 font-sans no-underline"
-        >
-          <span class="text-[13px] tracking-[0.06em] text-fg-4 uppercase"
-            >Previous</span
-          >
-          <span class="text-lg text-fg-2 group-hover:text-accent"
-            >{previous.title}</span
-          >
-        </a>
-      {/if}
-      {#if next != null}
-        <a
-          href={resolve("/docs/[slug]", { slug: next.slug })}
-          rel="next"
-          class="group col-start-2 flex flex-col gap-1 text-end font-sans no-underline"
-        >
-          <span class="text-[13px] tracking-[0.06em] text-fg-4 uppercase"
-            >Next</span
-          >
-          <span class="text-lg text-fg-2 group-hover:text-accent"
-            >{next.title}</span
-          >
-        </a>
-      {/if}
-    </nav>
+    </p>
   </main>
-  <OnThisPage {headings} isAside />
 </div>
+
+{#if next != null}
+  <a
+    href={resolve("/docs/[slug]", { slug: next.slug })}
+    rel="next"
+    aria-label="{strings.next_page}: {next.title}"
+    class="group relative mbs-20 flex items-end overflow-hidden bg-[#070a09] no-underline block-[clamp(16rem,46vh,30rem)]"
+  >
+    <Weave
+      index={next.weave}
+      size={22}
+      class="cloth absolute inset-0 block-full inline-full"
+    />
+    <span
+      class="absolute inset-0 bg-linear-to-t from-[#070a09] via-[#070a09]/70 to-[#070a09]/10"
+    ></span>
+    <span
+      class="relative mx-auto px-5 pbe-10 inline-full max-inline-384 md:px-10 md:pbe-14"
+    >
+      <span
+        data-title
+        class="inline-block display text-[clamp(2.5rem,7vw,6rem)] text-[#f6f4f0]"
+        >{next.title}</span
+      >
+    </span>
+  </a>
+{:else if previous != null}
+  <div class="mbs-20"></div>
+{/if}
+
+<button
+  type="button"
+  class="fixed inset-x-5 inset-be-[max(1.25rem,env(safe-area-inset-bottom))] z-30 mx-auto flex items-center justify-between gap-3 rounded-full bg-ink ps-5 pe-4 text-start font-medium text-page shadow-[0_12px_32px_-8px_rgb(0_0_0/0.5)] block-13 max-inline-sm lg:hidden"
+  onclick={() => {
+    contents.isOpen = true;
+  }}
+  aria-label={strings.open_contents}
+>
+  <span class="truncate">{title}</span>
+  <svg
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    class="shrink-0 fill-none stroke-current stroke-[1.8] [stroke-linecap:round] block-6 inline-6"
+  >
+    <path d="M4 7h16M4 12h16M4 17h10" />
+  </svg>
+</button>
+
+<style>
+  .page-title {
+    inline-size: fit-content;
+    view-transition-name: page-title;
+  }
+
+  a :global(.cloth) {
+    transition: scale 1.2s var(--ease-settle);
+  }
+
+  a:hover :global(.cloth) {
+    scale: 1.04;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a:hover :global(.cloth) {
+      scale: none;
+    }
+  }
+</style>

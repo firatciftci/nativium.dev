@@ -10,11 +10,12 @@ import {
   readFileSync,
   rmSync,
 } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
 import path from "node:path";
 import { slug } from "./src/lib/docs/slug.ts";
 
-const REPOSITORY = "https://github.com/sveltenative/sveltenative.git";
-const REF = "5ddd7958655873372f9c9771befc5d09c91e7467";
+const REPOSITORY = "https://github.com/firatciftci/nativium.git";
+const REF = "ee3cadd945314557944ce1916e626e2a4824b113";
 const DOCS = "documentation/docs";
 const PAGE = /^\d+-.+\.md$/;
 const SLUG_LINK = /^([a-z0-9-]+)(?:#(.*))?$/;
@@ -87,10 +88,21 @@ function index(): void {
   }
 }
 
+function demo(stem: string): string {
+  const html = readFileSync(`${stem}.html`, "utf8");
+  const css = readFileSync(`${stem}.css`, "utf8").replace(
+    "color-scheme: light dark;",
+    "",
+  );
+  const code = stripTypeScriptTypes(readFileSync(`${stem}.ts`, "utf8"));
+  const script = code.replaceAll(/^import .+\n/gm, "");
+  return `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><style>${css}</style><body>${html}<script type="module">${script}</script>`;
+}
+
 export function docs(source: string | undefined): Plugin {
   let isSynced = false;
   return {
-    name: "sveltenative-docs",
+    name: "nativium-docs",
     enforce: "pre",
     buildStart() {
       if (isSynced) return;
@@ -110,13 +122,17 @@ export function docs(source: string | undefined): Plugin {
       server.watcher.on("all", (_, file) => {
         if (!file.startsWith(`${local}${path.sep}`)) return;
         const target = path.join(content, path.relative(local, file));
-        rmSync(target, { force: true });
+        rmSync(target, { recursive: true, force: true });
         if (existsSync(file) && !isDraft(file)) {
           mkdirSync(path.dirname(target), { recursive: true });
-          cpSync(file, target);
+          cpSync(file, target, { recursive: true });
         }
         index();
       });
+    },
+    load(id) {
+      if (!id.endsWith(".html?demo")) return;
+      return `export default ${JSON.stringify(demo(id.slice(0, -".html?demo".length)))};`;
     },
     transform: {
       order: "pre",

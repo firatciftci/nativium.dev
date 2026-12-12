@@ -1,6 +1,6 @@
 {
-  "name": "sveltenative-dev",
-  "description": "The website and docs for Svelte Native at sveltenative.dev",
+  "name": "nativium-dev",
+  "description": "The website and docs for Nativium at nativium.dev",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -24,15 +24,11 @@
     "#lib/*": "./src/lib/*",
     "#docs/*": "./src/lib/docs/*.ts"
   },
-  "dependencies": {
-    "@fontsource/dm-serif-display": "5.3.0",
-    "@fontsource/eb-garamond": "5.3.0",
-    "@fontsource/fira-mono": "5.3.0",
-    "@fontsource/fira-sans": "5.3.0",
-    "three": "0.187.0"
-  },
   "devDependencies": {
     "@antfu/eslint-config": "10.0.0",
+    "@fontsource-variable/hanken-grotesk": "5.3.1",
+    "@fontsource-variable/hedvig-letters-serif": "5.3.2",
+    "@fontsource-variable/spline-sans-mono": "5.3.1",
     "@mdsvex/plugin-anchors": "0.1.1",
     "@mdsvex/plugin-callouts": "0.1.1",
     "@mdsvex/plugin-link-check": "0.1.1",
@@ -42,10 +38,7 @@
     "@sveltejs/vite-plugin-svelte": "7.3.2",
     "@tailwindcss/vite": "4.3.5",
     "@twinkleplop/core": "0.4.1",
-    "@twinkleplop/twoslash": "0.3.4",
-    "@twinkleplop/twoslash-svelte": "0.3.4",
     "@types/node": "26.6.11",
-    "@types/three": "0.187.0",
     "cf": "1.0.0-rc.6",
     "eslint": "10.16.0",
     "eslint-plugin-better-tailwindcss": "4.11.0",

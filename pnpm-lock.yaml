@@ -177,26 +177,19 @@ overrides:
 importers:
 
   .:
-    dependencies:
-      '@fontsource/dm-serif-display':
-        specifier: 5.3.0
-        version: 5.3.0
-      '@fontsource/eb-garamond':
-        specifier: 5.3.0
-        version: 5.3.0
-      '@fontsource/fira-mono':
-        specifier: 5.3.0
-        version: 5.3.0
-      '@fontsource/fira-sans':
-        specifier: 5.3.0
-        version: 5.3.0
-      three:
-        specifier: 0.187.0
-        version: 0.187.0
     devDependencies:
       '@antfu/eslint-config':
         specifier: 10.0.0
         version: 10.0.0(@typescript-eslint/typescript-estree@8.74.0(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/compiler-sfc@3.5.46)(eslint-plugin-erasable-syntax-only@0.7.3(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-plugin-slop@0.1.3(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint-plugin-sonarjs@4.2.3(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint-plugin-svelte@3.24.1(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(svelte@5.59.2(@typescript-eslint/types@8.74.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(svelte-eslint-parser@1.13.0(svelte@5.59.2(@typescript-eslint/types@8.74.0)))(typescript@6.0.3)
+      '@fontsource-variable/hanken-grotesk':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/hedvig-letters-serif':
+        specifier: 5.3.2
+        version: 5.3.2
+      '@fontsource-variable/spline-sans-mono':
+        specifier: 5.3.1
+        version: 5.3.1
       '@mdsvex/plugin-anchors':
         specifier: 0.1.1
         version: 0.1.1(mdsvex@1.2.0(@twinkleplop/twoslash-svelte@0.3.4(@typescript-eslint/types@8.74.0)(supports-color@7.2.0))(@twinkleplop/twoslash@0.3.4(supports-color@7.2.0)(typescript@6.0.3))(katex@0.18.10)(svelte@5.59.2(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))
@@ -224,18 +217,9 @@ importers:
       '@twinkleplop/core':
         specifier: 0.4.1
         version: 0.4.1
-      '@twinkleplop/twoslash':
-        specifier: 0.3.4
-        version: 0.3.4(supports-color@7.2.0)(typescript@6.0.3)
-      '@twinkleplop/twoslash-svelte':
-        specifier: 0.3.4
-        version: 0.3.4(@typescript-eslint/types@8.74.0)(supports-color@7.2.0)
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
-      '@types/three':
-        specifier: 0.187.0
-        version: 0.187.0
       cf:
         specifier: 1.0.0-rc.6
         version: 1.0.0-rc.6(@types/node@26.6.11)
@@ -447,9 +431,6 @@ packages:
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
 
-  '@dimforge/rapier3d-compat@0.12.0':
-    resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
-
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
 
@@ -558,17 +539,14 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fontsource/dm-serif-display@5.3.0':
-    resolution: {integrity: sha512-ecRclUcYeto9fB7ghkB36H4MtUoaUYFjjornWYYeLCMHzaWEDPk2kIWgZOq0mKBNRxclRSieKcFeLonlMYDTKg==}
+  '@fontsource-variable/hanken-grotesk@5.3.1':
+    resolution: {integrity: sha512-ySeVPck2WO9F12RQchVM102SIfKWVR7mnP0cMBMO9XN2hKduqluDJkZ3mCVKRcWP9YaZj4ZZ9gKNitzGc9izFA==}
 
-  '@fontsource/eb-garamond@5.3.0':
-    resolution: {integrity: sha512-VplwHpB8FLuzl+4G5LDci1b3Z4SghiuXH8XEgaxjnOb5aue5mEt1njmDKeO6iyLeGa73LffU7PC7hzncLRx0ZA==}
+  '@fontsource-variable/hedvig-letters-serif@5.3.2':
+    resolution: {integrity: sha512-S7wX4jwivQpAM3GdRKE/7tRJdlQd98h3E0qWcZewr3oL7pPrwmtZDLEZHJbqS8XZafktrQJEKJkm5jLO8nUUvw==}
 
-  '@fontsource/fira-mono@5.3.0':
-    resolution: {integrity: sha512-FZzRwKhpoXQU1uhEGKUg5AHUUdfiaTXxGCdBBeGHUmcZaqEDEmndSVvpXHkSViH25f/UiWfhcWTib+6A8o4qeQ==}
-
-  '@fontsource/fira-sans@5.3.0':
-    resolution: {integrity: sha512-z1SKSG7eRhm3srlb7rQ3j77QP4TP7OFxCZ4wUWhCdt+3hOF9K0AyvybpAsz6+JWNcCVV7AqC7dbOT3e67P2r5A==}
+  '@fontsource-variable/spline-sans-mono@5.3.1':
+    resolution: {integrity: sha512-MvYfJVplqIhi70lM5+B5YX7iMrZ72l0273LDaNrx2m04wtK8sVQDH5GiF/HrjCNNtHzM1pwI4N005p5tVGu2KQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1485,9 +1463,6 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tweenjs/tween.js@23.1.3':
-    resolution: {integrity: sha512-vJmvvwFxYuGnF2axRtPYocag6Clbb5YS7kLL+SO/TeVFzHqDIWrNKYtcsPMibjDx9O+bu+psAy9NKfWklassUA==}
-
   '@twinkleplop/annotation@0.1.10':
     resolution: {integrity: sha512-oJh5i/DGiio3t98e6059yuRom14XzdA8nYzFjvicWf8xCrGrq6Rs49ABg2UGF9oz+3c7gd5bQtnalKiKeZfLpQ==}
 
@@ -1611,17 +1586,8 @@ packages:
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
-  '@types/stats.js@0.17.4':
-    resolution: {integrity: sha512-jIBvWWShCvlBqBNIZt0KAshWpvSjhkwkEu4ZUcASoAvhmrgAUI2t1dXrjSL4xXVLB4FznPrIsX3nKXFl/Dt4vA==}
-
-  '@types/three@0.187.0':
-    resolution: {integrity: sha512-v+vKNarUtk4n2QRZ4+CN5ygMM0ARUjXjIQl0R/unMUfmStFeVqGbgqarbrpoGTXRZoulSH16ePrVJVxPJEbMUA==}
-
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
-
-  '@types/webxr@0.5.24':
-    resolution: {integrity: sha512-h8fgEd/DpoS9CBrjEQXR+dIDraopAEfu4wYVNY2tEPwk60stPWhvZMf4Foo5FakuQ7HFZoa8WceaWFervK2Ovg==}
 
   '@typescript-eslint/eslint-plugin@8.74.0':
     resolution: {integrity: sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==}
@@ -2301,9 +2267,6 @@ packages:
       picomatch:
         optional: true
 
-  fflate@0.8.3:
-    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
-
   file-entry-cache@11.1.5:
     resolution: {integrity: sha512-+PFTHITI08JIGhnNpGNI8T8inUpgZfk3GNEqfT9R2zZV2iFXg3CvqzSl/uEhs7TSGujYRELEANyDvS8Fj7+S7Q==}
 
@@ -2649,9 +2612,6 @@ packages:
         optional: true
       vite:
         optional: true
-
-  meshoptimizer@1.1.1:
-    resolution: {integrity: sha512-oRFNWJRDA/WTrVj7NWvqa5HqE1t9MYDj2VaWirQCzCCrAd2GHrqR/sQezCxiWATPNlKTcRaPRHPJwIRoPBAp5g==}
 
   micromark-core-commonmark@2.0.4:
     resolution: {integrity: sha512-wxEeE8v8XVvOrxn1TZj74qYhAtTQsSqufHVS3uNVyT1MupXxhyaHk8/9xDNPh9BmL77QNDgWTkZ3RsYHB2ry7w==}
@@ -3122,9 +3082,6 @@ packages:
     resolution: {integrity: sha512-tz1LW/5IZpThK8c7ZpdTSH/n56eAj+ThirLieErtKxYC3EKCIiB4sKdRUehAgH+fQmvIKqMfP3gqTLBdLpy9zw==}
     engines: {node: '>=18.13.0'}
 
-  three@0.187.0:
-    resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
-
   tinyexec@1.4.0:
     resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
     engines: {node: '>=18'}
@@ -3524,8 +3481,6 @@ snapshots:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
 
-  '@dimforge/rapier3d-compat@0.12.0': {}
-
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
   '@e18e/eslint-plugin@0.8.1(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))':
@@ -3659,13 +3614,11 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fontsource/dm-serif-display@5.3.0': {}
+  '@fontsource-variable/hanken-grotesk@5.3.1': {}
 
-  '@fontsource/eb-garamond@5.3.0': {}
+  '@fontsource-variable/hedvig-letters-serif@5.3.2': {}
 
-  '@fontsource/fira-mono@5.3.0': {}
-
-  '@fontsource/fira-sans@5.3.0': {}
+  '@fontsource-variable/spline-sans-mono@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -4247,8 +4200,6 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
 
-  '@tweenjs/tween.js@23.1.3': {}
-
   '@twinkleplop/annotation@0.1.10':
     dependencies:
       '@twinkleplop/core': 0.4.1
@@ -4384,6 +4335,7 @@ snapshots:
     transitivePeerDependencies:
       - '@typescript-eslint/types'
       - supports-color
+    optional: true
 
   '@twinkleplop/twoslash@0.3.4(supports-color@7.2.0)(typescript@5.9.3)':
     dependencies:
@@ -4393,6 +4345,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
       - typescript
+    optional: true
 
   '@twinkleplop/twoslash@0.3.4(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
@@ -4402,6 +4355,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
       - typescript
+    optional: true
 
   '@twinkleplop/typescript@0.1.10':
     dependencies:
@@ -4443,20 +4397,7 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/stats.js@0.17.4': {}
-
-  '@types/three@0.187.0':
-    dependencies:
-      '@dimforge/rapier3d-compat': 0.12.0
-      '@tweenjs/tween.js': 23.1.3
-      '@types/stats.js': 0.17.4
-      '@types/webxr': 0.5.24
-      fflate: 0.8.3
-      meshoptimizer: 1.1.1
-
   '@types/unist@3.0.3': {}
-
-  '@types/webxr@0.5.24': {}
 
   '@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
@@ -4559,6 +4500,7 @@ snapshots:
       typescript: 5.9.3
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   '@typescript/vfs@1.6.6(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
@@ -4566,6 +4508,7 @@ snapshots:
       typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   '@valibot/to-json-schema@1.8.0(valibot@1.5.0(typescript@6.0.3))':
     dependencies:
@@ -4586,8 +4529,10 @@ snapshots:
   '@volar/language-core@2.4.33':
     dependencies:
       '@volar/source-map': 2.4.33
+    optional: true
 
-  '@volar/source-map@2.4.33': {}
+  '@volar/source-map@2.4.33':
+    optional: true
 
   '@vue/compiler-core@3.5.46':
     dependencies:
@@ -4762,7 +4707,8 @@ snapshots:
     dependencies:
       character-entities: 2.0.2
 
-  dedent-js@1.0.1: {}
+  dedent-js@1.0.1:
+    optional: true
 
   deep-is@0.1.4: {}
 
@@ -5224,8 +5170,6 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  fflate@0.8.3: {}
-
   file-entry-cache@11.1.5:
     dependencies:
       flat-cache: 6.1.23
@@ -5635,8 +5579,6 @@ snapshots:
       katex: 0.18.10
       svelte: 5.59.2(@typescript-eslint/types@8.74.0)
       vite: 8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
-
-  meshoptimizer@1.1.1: {}
 
   micromark-core-commonmark@2.0.4:
     dependencies:
@@ -6140,7 +6082,8 @@ snapshots:
       refa: 0.12.1
       regexp-ast-analysis: 0.7.1
 
-  scule@1.3.0: {}
+  scule@1.3.0:
+    optional: true
 
   semver@7.8.6: {}
 
@@ -6250,6 +6193,7 @@ snapshots:
       scule: 1.3.0
       svelte: 5.59.2(@typescript-eslint/types@8.74.0)
       typescript: 5.9.3
+    optional: true
 
   svelte@5.59.2(@typescript-eslint/types@8.74.0):
     dependencies:
@@ -6287,8 +6231,6 @@ snapshots:
   tapable@2.3.4: {}
 
   temml@0.14.0: {}
-
-  three@0.187.0: {}
 
   tinyexec@1.4.0: {}
 
@@ -6330,7 +6272,8 @@ snapshots:
   tslib@2.9.1:
     optional: true
 
-  twoslash-protocol@0.3.9: {}
+  twoslash-protocol@0.3.9:
+    optional: true
 
   twoslash@0.3.9(supports-color@7.2.0)(typescript@5.9.3):
     dependencies:
@@ -6339,6 +6282,7 @@ snapshots:
       typescript: 5.9.3
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   twoslash@0.3.9(supports-color@7.2.0)(typescript@6.0.3):
     dependencies:
@@ -6347,12 +6291,14 @@ snapshots:
       typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   type-check@0.4.0:
     dependencies:
       prelude-ls: 1.2.1
 
-  typescript@5.9.3: {}
+  typescript@5.9.3:
+    optional: true
 
   typescript@6.0.3: {}
 

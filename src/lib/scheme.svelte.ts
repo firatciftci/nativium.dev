@@ -2,7 +2,7 @@ import { createSubscriber } from "svelte/reactivity";
 
 type Scheme = "light" | "dark";
 
-const KEY = "sveltenative:scheme";
+const KEY = "nativium:scheme";
 
 function store(scheme: Scheme | undefined): void {
   try {

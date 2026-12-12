@@ -1,10 +1,10 @@
 name: Website bug
-description: Something on sveltenative.dev looks or works wrong
+description: Something on nativium.dev looks or works wrong
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Thanks for reporting this. For a problem with Svelte Native itself, open an issue in sveltenative/sveltenative instead.
+      value: Thanks for reporting this. For a problem with Nativium itself, open an issue in firatciftci/nativium instead.
   - type: textarea
     id: what
     attributes:

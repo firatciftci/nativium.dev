@@ -5,9 +5,9 @@
 <button
   type="button"
   aria-label={scheme.current === "dark"
-    ? "Switch to light theme"
-    : "Switch to dark theme"}
-  class="grid place-items-center rounded-md text-fg-3 transition-colors block-11 inline-11 hover:text-fg-1 [:root:has([data-landing])_&]:hidden"
+    ? "Switch to the light theme"
+    : "Switch to the dark theme"}
+  class="grid place-items-center rounded-md text-muted transition-colors block-11 inline-11 hover:text-ink"
   onclick={() => {
     scheme.toggle();
   }}

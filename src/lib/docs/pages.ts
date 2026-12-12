@@ -25,7 +25,11 @@ function title(file: string): string {
 }
 
 export const pages: Array<Page> = [];
-export const sections: Array<{ title: string; pages: Array<Page> }> = [];
+export const sections: Array<{
+  title: string;
+  weave: number;
+  pages: Array<Page>;
+}> = [];
 
 const files = Object.entries(components).toSorted(([a], [b]) =>
   a.localeCompare(b, "en", { numeric: true }),
@@ -37,5 +41,5 @@ for (const [file, load] of files) {
   const page = { slug: slug(file), title: title(file), section, file, load };
   pages.push(page);
   if (sections.at(-1)?.title === section) sections.at(-1)?.pages.push(page);
-  else sections.push({ title: section, pages: [page] });
+  else sections.push({ title: section, weave: sections.length, pages: [page] });
 }

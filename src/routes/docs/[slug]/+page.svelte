@@ -5,13 +5,16 @@
 </script>
 
 <svelte:head>
-  <title>{data.title} • Svelte Native Docs</title>
-  <link rel="canonical" href="https://sveltenative.dev/docs/{data.slug}" />
+  <title>{data.title} | Nativium docs</title>
+  <link rel="canonical" href="https://nativium.dev/docs/{data.slug}" />
 </svelte:head>
 
-<data.component
-  section={data.section}
-  path={data.path}
-  previous={data.previous}
-  next={data.next}
-/>
+{#key data.slug}
+  <data.component
+    slug={data.slug}
+    chapter={data.chapter}
+    path={data.path}
+    previous={data.previous}
+    next={data.next}
+  />
+{/key}
