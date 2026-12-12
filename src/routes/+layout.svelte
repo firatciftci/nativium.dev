@@ -9,7 +9,7 @@
   onNavigate(async (navigation) => {
     const { from, to } = navigation;
     if (
-      !("startViewTransition" in document) ||
+      !("ViewTransitionTypeSet" in globalThis) ||
       from?.url.pathname === to?.url.pathname
     )
       return;
