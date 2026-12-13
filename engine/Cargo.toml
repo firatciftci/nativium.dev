@@ -1,0 +1,22 @@
+[package]
+name = "engine"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+getrandom = "0.4"
+nativium-core = { git = "https://github.com/firatciftci/nativium.git", rev = "21e1073bdda1a1be08bdf27638351be585ca35a2" }
+
+[patch.crates-io]
+libwebp-sys = { path = "webp" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

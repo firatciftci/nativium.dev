@@ -2,11 +2,19 @@
   import { resolve } from "$app/paths";
   import Newsletter from "#lib/components/newsletter.svelte";
   import Compare from "#lib/home/compare.svelte";
+  import Engine from "#lib/home/engine.svelte";
   import Features from "#lib/home/features.svelte";
+  import Flow from "#lib/home/flow.svelte";
+  import Frameworks from "#lib/home/frameworks.svelte";
   import Inspector from "#lib/home/inspector.svelte";
+  import Roots from "#lib/home/roots.svelte";
+  import Save from "#lib/home/save.svelte";
   import Sources from "#lib/home/sources.svelte";
+  import Stack from "#lib/home/stack.svelte";
   import Stage from "#lib/home/stage.svelte";
   import { strings } from "#lib/home/strings.js";
+  import Table from "#lib/home/table.svelte";
+  import Tools from "#lib/home/tools.svelte";
   import Twist from "#lib/home/twist.svelte";
   import type { PageData } from "./$types";
 
@@ -34,7 +42,7 @@
 
 <main id="main" class="landing isolate mx-auto px-5 max-inline-360 md:px-10">
   <section
-    class="relative grid items-center gap-x-10 gap-y-12 pbs-10 pbe-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:pbs-0 lg:min-block-[calc(100svh-4.5rem)]"
+    class="relative grid items-center gap-x-10 gap-y-12 pbs-10 pbe-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-y-6 lg:pbs-0 lg:pbe-5 lg:min-block-[calc(100svh-4.5rem)]"
   >
     <Twist />
     <div>
@@ -59,13 +67,42 @@
       <p class="mbs-6 text-[0.9375rem] text-muted">{strings.status}</p>
     </div>
     <Inspector />
+    <div class="lg:col-span-2">
+      <Roots />
+    </div>
+  </section>
+
+  <section aria-labelledby="engine" class="pbe-16 lg:pbe-24">
+    <Flow />
+    <Engine code={data.board} />
+    <Stack />
   </section>
 
   <section aria-labelledby="app" class="py-16 lg:py-0">
     <Stage />
   </section>
 
-  <section aria-labelledby="features" class="py-16 lg:py-24">
+  <section
+    aria-labelledby="frameworks"
+    class="border-bs border-line py-16 lg:py-24"
+  >
+    <Frameworks apps={data.apps} />
+  </section>
+
+  <section aria-labelledby="table" class="border-bs border-line py-16 lg:py-24">
+    <h2 id="table" class="text-[clamp(1.75rem,3.4cqi,2.75rem)] display">
+      {strings.table_title}
+    </h2>
+    <p class="mbs-4 text-lg/relaxed">{strings.table_text}</p>
+    <div class="mbs-10">
+      <Table />
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="features"
+    class="border-bs border-line py-16 lg:py-24"
+  >
     <h2
       id="features"
       class="text-[clamp(1.75rem,3.4cqi,2.75rem)] display lg:max-inline-160"
@@ -97,19 +134,9 @@
     <Compare />
   </section>
 
-  <section
-    aria-labelledby="frameworks"
-    class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-8 border-bs border-line py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-24"
-  >
-    <div>
-      <h2 id="frameworks" class="text-[clamp(1.75rem,3.4cqi,2.75rem)] display">
-        {strings.frameworks_title}
-      </h2>
-      <p class="mbs-4 text-lg/relaxed text-pretty max-inline-120">
-        {strings.frameworks_text}
-      </p>
-    </div>
-    <Sources label={strings.framework} sources={data.configs} />
+  <section aria-labelledby="tools" class="border-bs border-line py-16 lg:py-24">
+    <Save />
+    <Tools tools={data.tools} />
   </section>
 
   <section

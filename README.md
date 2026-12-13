@@ -8,7 +8,7 @@
 
 </div>
 
-The site is a static SvelteKit app. The home page takes a running iOS and Android app apart into its native views and lists which parts of the web platform Nativium supports. Docs under `/docs` come from the Markdown in the `documentation/docs` folder of the Nativium repository, so that is where you change their text.
+The site is a static SvelteKit app. The home page runs Nativium's engine in the browser and shows one app on the web, iOS, and Android. Docs under `/docs` come from the Markdown in the `documentation/docs` folder of the Nativium repository, where you edit them.
 
 ## Develop
 
@@ -34,7 +34,7 @@ pnpm dev
 
 ## Docs
 
-The site builds the docs from [firatciftci/nativium](https://github.com/firatciftci/nativium) at the commit that `REF` in `docs.ts` names. When Vite starts, it makes a shallow, sparse clone of that commit into `.docs-source` and copies the pages into `src/docs`. The lists on the home page come from the support reports in `tools/oracle` at the same commit. The first build at a new `REF` needs the network. To publish a docs change, set `REF` to a newer commit, then push it to `main`.
+The site builds the docs from [firatciftci/nativium](https://github.com/firatciftci/nativium) at the commit that `REF` in `docs.ts` names. When Vite starts, it makes a shallow, sparse clone of that commit into `.docs-source` and copies the pages into `src/docs`. The first build at a new `REF` needs the network. To publish a docs change, set `REF` to a newer commit, then push it to `main`.
 
 To see a docs change before it lands, set `DOCS_SOURCE` to the path of your Nativium checkout, either in the environment or in `.env`. The site then reads that checkout instead of the clone (`pnpm dev` reloads the page whenever you save a file).
 
@@ -47,6 +47,17 @@ Each folder is a chapter, and its `index.md` gives the title; each other Markdow
 - The build fails when a link points to a page or a heading that doesn't exist. `pnpm check:links` checks the links to other sites.
 
 The build also writes `llms.txt` and `llms-full.txt` for AI tools, and Pagefind indexes the built pages for the search.
+
+## The engine demo
+
+The grid on the home page runs Nativium's Rust core as WebAssembly. You need Rust only if you change the core, because the compiled file is committed as `src/lib/home/engine/engine.wasm`. The source is in `engine/`. To rebuild the file, install the target once and run the script:
+
+```sh
+rustup target add wasm32-unknown-unknown
+pnpm run engine
+```
+
+If you want a newer version of the core, change `rev` in `engine/Cargo.toml` first.
 
 ## Layout
 

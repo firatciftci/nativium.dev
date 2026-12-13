@@ -1,0 +1,23 @@
+import { useState } from "react";
+import { search } from "./flights.ts";
+
+export function Flights() {
+  const [query, setQuery] = useState("");
+  return (
+    <>
+      <h1>Flights</h1>
+      <input
+        type="search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      <ul>
+        {search(query).map((flight) => (
+          <li key={flight.number}>
+            {flight.from} to {flight.to}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

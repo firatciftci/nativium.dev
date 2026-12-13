@@ -1,0 +1,25 @@
+import { createSignal, For } from "solid-js";
+import { search } from "./flights.ts";
+
+export function Flights() {
+  const [query, setQuery] = createSignal("");
+  return (
+    <>
+      <h1>Flights</h1>
+      <input
+        type="search"
+        value={query()}
+        onInput={(event) => setQuery(event.currentTarget.value)}
+      />
+      <ul>
+        <For each={search(query())}>
+          {(flight) => (
+            <li>
+              {flight.from} to {flight.to}
+            </li>
+          )}
+        </For>
+      </ul>
+    </>
+  );
+}

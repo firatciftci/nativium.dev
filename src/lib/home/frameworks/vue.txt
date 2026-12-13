@@ -1,0 +1,16 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import { search } from "./flights.ts";
+
+const query = ref("");
+</script>
+
+<template>
+  <h1>Flights</h1>
+  <input v-model="query" type="search" />
+  <ul>
+    <li v-for="flight in search(query)" :key="flight.number">
+      {{ flight.from }} to {{ flight.to }}
+    </li>
+  </ul>
+</template>

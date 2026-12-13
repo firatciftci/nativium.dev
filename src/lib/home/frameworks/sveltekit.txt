@@ -1,0 +1,16 @@
+<script lang="ts">
+  import type { PageProps } from "./$types";
+
+  const { data }: PageProps = $props();
+</script>
+
+<h1>Flights</h1>
+<ul>
+  {#each data.flights as flight (flight.number)}
+    <li>
+      <a href="/flights/{flight.number}">
+        {flight.from} to {flight.to}
+      </a>
+    </li>
+  {/each}
+</ul>

@@ -1,0 +1,23 @@
+import { useState } from "preact/hooks";
+import { search } from "./flights.ts";
+
+export function Flights() {
+  const [query, setQuery] = useState("");
+  return (
+    <>
+      <h1>Flights</h1>
+      <input
+        type="search"
+        value={query}
+        onInput={(event) => setQuery(event.currentTarget.value)}
+      />
+      <ul>
+        {search(query).map((flight) => (
+          <li key={flight.number}>
+            {flight.from} to {flight.to}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

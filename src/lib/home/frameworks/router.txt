@@ -1,0 +1,24 @@
+import { Link } from "react-router";
+import { getFlights } from "~/flights.server";
+import type { Route } from "./+types/home";
+
+export async function loader() {
+  return { flights: await getFlights() };
+}
+
+export default function Home({ loaderData }: Route.ComponentProps) {
+  return (
+    <>
+      <h1>Flights</h1>
+      <ul>
+        {loaderData.flights.map((flight) => (
+          <li key={flight.number}>
+            <Link to={`/flights/${flight.number}`}>
+              {flight.from} to {flight.to}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

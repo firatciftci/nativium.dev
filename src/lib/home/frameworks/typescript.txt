@@ -1,0 +1,17 @@
+import { search } from "./flights.ts";
+
+const input = document.querySelector("input")!;
+const list = document.querySelector("ul")!;
+
+function show() {
+  list.replaceChildren(
+    ...search(input.value).map(({ from, to }) => {
+      const item = document.createElement("li");
+      item.textContent = `${from} to ${to}`;
+      return item;
+    }),
+  );
+}
+
+input.addEventListener("input", show);
+show();

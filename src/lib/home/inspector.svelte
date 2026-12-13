@@ -183,6 +183,8 @@
 <style>
   .inspector {
     position: relative;
+    inline-size: min(100%, max(37.5rem, (100svh - 12.25rem) * 1.05));
+    margin-inline: auto;
     container-type: inline-size;
     font-family: var(--font-mono);
     font-size: 0.875rem;
@@ -348,7 +350,7 @@
     }
   }
 
-  @container (width >= 40rem) {
+  @container (width >= 37.5rem) {
     ul {
       position: absolute;
       inset: 0;
@@ -377,7 +379,7 @@
     }
   }
 
-  @container (width < 40rem) {
+  @container (width < 37.5rem) {
     .view {
       --u: calc(100cqi / 690);
 

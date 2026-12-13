@@ -1,0 +1,31 @@
+import { html, LitElement } from "lit";
+import { search } from "./flights.ts";
+
+class FlightList extends LitElement {
+  static properties = { query: { state: true } };
+  declare query: string;
+
+  constructor() {
+    super();
+    this.query = "";
+  }
+
+  render() {
+    return html`
+      <h1>Flights</h1>
+      <input
+        type="search"
+        @input=${(event: InputEvent) => {
+          this.query = (event.target as HTMLInputElement).value;
+        }}
+      />
+      <ul>
+        ${search(this.query).map(
+          (flight) => html`<li>${flight.from} to ${flight.to}</li>`,
+        )}
+      </ul>
+    `;
+  }
+}
+
+customElements.define("flight-list", FlightList);

@@ -2,19 +2,27 @@ import { to_html } from "@twinkleplop/core";
 import { language_loaders } from "mdsvex/highlight";
 import * as kotlin from "#docs/kotlin";
 import * as swift from "#docs/swift";
+import { configs } from "#lib/home/configs.js";
+import board from "#lib/home/engine/board.css?raw";
 import css from "#lib/home/flights/flights.css?raw";
 import html from "#lib/home/flights/flights.html?raw";
 import script from "#lib/home/flights/flights.ts?raw";
 import globe from "#lib/home/flights/globe.ts?raw";
+import { frameworks, metaframeworks } from "#lib/home/frameworks.js";
 import spec from "#lib/home/snippets/battery.txt?raw";
 import kotlinModule from "#lib/home/snippets/BatteryModule.kt?raw";
 import swiftModule from "#lib/home/snippets/BatteryModule.swift?raw";
-import none from "#lib/home/snippets/none.txt?raw";
-import preact from "#lib/home/snippets/preact.txt?raw";
-import svelte from "#lib/home/snippets/svelte.txt?raw";
-import sveltekit from "#lib/home/snippets/sveltekit.txt?raw";
+import release from "#lib/home/snippets/build.txt?raw";
+import drive from "#lib/home/snippets/drive.txt?raw";
+import test from "#lib/home/snippets/test.txt?raw";
 import { strings } from "#lib/home/strings.js";
 import type { PageServerLoad } from "./$types";
+
+const components = import.meta.glob<string>("#lib/home/frameworks/*.txt", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
 type Language = Awaited<
   ReturnType<NonNullable<(typeof language_loaders)[string]>>
@@ -34,6 +42,23 @@ function highlight(
   return { name, html: to_html(code, language.tokenize()(code)) };
 }
 
+function mark({ name, html }: { name: string; html: string }): {
+  name: string;
+  html: string;
+} {
+  return {
+    name,
+    html: html
+      .split("\n")
+      .map((line) =>
+        line.includes("nativium")
+          ? line.replace('class="l"', 'class="l mark"')
+          : line,
+      )
+      .join("\n"),
+  };
+}
+
 function excerpt(source: string, start: string, end: string): string {
   const from = source.indexOf(start);
   const to = source.indexOf(end, from);
@@ -51,6 +76,7 @@ export const load: PageServerLoad = async () => {
   const markup = await load_language("html");
   const styles = await load_language("css");
   return {
+    board: highlight("board.css", styles, excerpt(board, ".board {", "}")).html,
     features: [
       {
         clip: "menu",
@@ -130,11 +156,30 @@ export const load: PageServerLoad = async () => {
       highlight("ios/BatteryModule.swift", swift, swiftModule),
       highlight("android/BatteryModule.kt", kotlin, kotlinModule),
     ],
-    configs: [
-      highlight("Svelte", typescript, svelte),
-      highlight("SvelteKit", typescript, sveltekit),
-      highlight("Preact", typescript, preact),
-      highlight(strings.no_framework, typescript, none),
-    ],
+    apps: await Promise.all(
+      [...frameworks, ...metaframeworks].map(
+        async ({ id, file, language, config }) => {
+          const [, component] =
+            Object.entries(components).find(([path]) =>
+              path.endsWith(`/${id}.txt`),
+            ) ?? [];
+          if (component == null) throw new Error(`There is no ${id} component`);
+          return {
+            id,
+            component: highlight(
+              file,
+              await load_language(language),
+              component,
+            ),
+            config: mark(highlight(config, typescript, configs[id])),
+          };
+        },
+      ),
+    ),
+    tools: {
+      test: highlight("flights.test.ts", typescript, test).html,
+      drive: highlight("drive", await load_language("bash"), drive).html,
+      build: highlight("build", await load_language("bash"), release).html,
+    },
   };
 };

@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getFlights } from "../flights.ts";
+
+const flights = await getFlights();
+---
+
+<Layout title="Flights">
+  <h1>Flights</h1>
+  <ul>
+    {flights.map((flight) => (
+      <li>
+        <a href={`/flights/${flight.number}`}>
+          {flight.from} to {flight.to}
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>

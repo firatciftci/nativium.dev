@@ -1,0 +1,4 @@
+nativium drive tap "text=Flights" --on ios
+nativium drive type input "lond" --on ios
+nativium drive styles li color --on android
+nativium drive screenshot --on android

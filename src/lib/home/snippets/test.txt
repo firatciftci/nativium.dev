@@ -1,0 +1,7 @@
+const app = launch(start);
+
+app.type(app.byTag("input"), "lond");
+
+expect(app.text(app.byTag("li"))).toBe(
+  "Cape Town to London",
+);

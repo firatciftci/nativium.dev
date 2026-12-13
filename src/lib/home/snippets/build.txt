@@ -1,0 +1,2 @@
+nativium build ios
+nativium build android

@@ -1,0 +1,20 @@
+import Link from "next/link";
+import { getFlights } from "@/lib/flights";
+
+export default async function Page() {
+  const flights = await getFlights();
+  return (
+    <>
+      <h1>Flights</h1>
+      <ul>
+        {flights.map((flight) => (
+          <li key={flight.number}>
+            <Link href={`/flights/${flight.number}`}>
+              {flight.from} to {flight.to}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

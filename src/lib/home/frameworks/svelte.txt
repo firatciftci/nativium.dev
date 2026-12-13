@@ -1,0 +1,13 @@
+<script lang="ts">
+  import { search } from "./flights.ts";
+
+  let query = $state("");
+</script>
+
+<h1>Flights</h1>
+<input type="search" bind:value={query} />
+<ul>
+  {#each search(query) as flight (flight.number)}
+    <li>{flight.from} to {flight.to}</li>
+  {/each}
+</ul>

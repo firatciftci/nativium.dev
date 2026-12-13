@@ -1,0 +1,45 @@
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.board {
+  list-style: none;
+}
+
+.flight {
+  color: #f6f4f0;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.route {
+  position: relative;
+  font-size: 1.5em;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.route b {
+  font-weight: inherit;
+}
+
+.city,
+dl {
+  position: relative;
+  opacity: var(--near);
+  color: #9fb3aa;
+}
+
+dl {
+  margin-top: 0.9em;
+  gap: 0.5em;
+}
+
+dd {
+  color: #f6f4f0;
+  font-weight: 600;
+}

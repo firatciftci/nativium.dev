@@ -128,7 +128,7 @@
     for (const video of videos) {
       if (!video.paused || video.seeking) continue;
       wanted.delete(video);
-      video.playbackRate = 0.5;
+      video.playbackRate = 0.6;
       void video.play().catch(() => undefined);
     }
     if (Math.abs(other.currentTime - lead.currentTime) > 0.12 && !other.seeking)

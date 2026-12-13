@@ -1,0 +1,25 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { getFlights } from "../flights.functions";
+
+export const Route = createFileRoute("/")({
+  loader: () => getFlights(),
+  component: Home,
+});
+
+function Home() {
+  const flights = Route.useLoaderData();
+  return (
+    <>
+      <h1>Flights</h1>
+      <ul>
+        {flights.map(({ number, from, to }) => (
+          <li key={number}>
+            <Link to="/flights/$number" params={{ number }}>
+              {from} to {to}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

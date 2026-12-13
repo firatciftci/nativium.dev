@@ -1,0 +1,14 @@
+<script setup lang="ts">
+const { data: flights } = await useFetch("/api/flights");
+</script>
+
+<template>
+  <h1>Flights</h1>
+  <ul>
+    <li v-for="flight in flights" :key="flight.number">
+      <NuxtLink :to="`/flights/${flight.number}`">
+        {{ flight.from }} to {{ flight.to }}
+      </NuxtLink>
+    </li>
+  </ul>
+</template>

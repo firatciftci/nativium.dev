@@ -1,0 +1,24 @@
+import { Component, signal } from "@angular/core";
+import { search } from "./flights.ts";
+
+@Component({
+  selector: "app-flights",
+  template: `
+    <h1>Flights</h1>
+    <input
+      #field
+      type="search"
+      [value]="query()"
+      (input)="query.set(field.value)"
+    />
+    <ul>
+      @for (flight of search(query()); track flight.number) {
+        <li>{{ flight.from }} to {{ flight.to }}</li>
+      }
+    </ul>
+  `,
+})
+export class Flights {
+  readonly search = search;
+  readonly query = signal("");
+}
