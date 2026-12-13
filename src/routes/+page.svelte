@@ -1,12 +1,13 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import Newsletter from "#lib/components/newsletter.svelte";
-  import Devices from "#lib/home/devices.svelte";
-  import Frameworks from "#lib/home/frameworks.svelte";
+  import Compare from "#lib/home/compare.svelte";
+  import Features from "#lib/home/features.svelte";
   import Inspector from "#lib/home/inspector.svelte";
-  import Source from "#lib/home/source.svelte";
+  import Sources from "#lib/home/sources.svelte";
+  import Stage from "#lib/home/stage.svelte";
   import { strings } from "#lib/home/strings.js";
-  import Support from "#lib/home/support.svelte";
+  import Twist from "#lib/home/twist.svelte";
   import type { PageData } from "./$types";
 
   const { data }: { data: PageData } = $props();
@@ -31,10 +32,11 @@
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
-<main id="main" class="landing mx-auto px-5 max-inline-360 md:px-10">
+<main id="main" class="landing isolate mx-auto px-5 max-inline-360 md:px-10">
   <section
-    class="grid items-center gap-x-10 gap-y-12 pbs-10 pbe-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:pbs-0 lg:min-block-[calc(100svh-4.5rem)]"
+    class="relative grid items-center gap-x-10 gap-y-12 pbs-10 pbe-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:pbs-0 lg:min-block-[calc(100svh-4.5rem)]"
   >
+    <Twist />
     <div>
       <h1 class="text-[clamp(2.5rem,4.1cqi,3.75rem)] display">
         The mobile web platform, implemented natively.
@@ -59,65 +61,78 @@
     <Inspector />
   </section>
 
-  <section aria-labelledby="app" class="border-bs border-line py-16 lg:py-24">
-    <h2 id="app" class="text-[clamp(1.75rem,3cqi,2.5rem)] display">
-      {strings.app_title}
+  <section aria-labelledby="app" class="py-16 lg:py-0">
+    <Stage />
+  </section>
+
+  <section aria-labelledby="features" class="py-16 lg:py-24">
+    <h2
+      id="features"
+      class="text-[clamp(1.75rem,3.4cqi,2.75rem)] display lg:max-inline-160"
+    >
+      {strings.features_title}
     </h2>
-    <div class="mbs-10">
-      <Devices demo={data.demo} />
-    </div>
-    <div class="mbs-14">
-      <Source label={strings.source_label} sources={data.sources} />
-    </div>
+    <Features features={data.features} />
   </section>
 
   <section
-    aria-labelledby="support"
-    class="border-bs border-line py-16 lg:py-24"
+    aria-labelledby="compare"
+    class="grid grid-cols-[minmax(0,1fr)] items-center gap-x-10 gap-y-12 border-bs border-line py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-24"
   >
-    <h2 id="support" class="text-[clamp(1.75rem,3cqi,2.5rem)] display">
-      {strings.support_title}
-    </h2>
-    <p class="mbs-4 mbe-10 text-lg/relaxed text-pretty max-inline-160">
-      {strings.support_text}
-    </p>
-    <Support kinds={data.support} />
-  </section>
-
-  <section
-    aria-labelledby="native"
-    class="border-bs border-line py-16 lg:py-24"
-  >
-    <h2 id="native" class="text-[clamp(1.75rem,3cqi,2.5rem)] display">
-      {strings.native_title}
-    </h2>
-    <p class="mbs-4 mbe-10 text-lg/relaxed text-pretty max-inline-160">
-      {strings.native_text}
-    </p>
-    <Source label={strings.native_title} sources={data.modules} />
+    <div>
+      <h2 id="compare" class="text-[clamp(1.75rem,3.4cqi,2.75rem)] display">
+        {strings.compare_title}
+      </h2>
+      <p class="mbs-4 text-lg/relaxed text-pretty max-inline-lg">
+        {strings.compare_text}
+      </p>
+      <p class="mbs-6">
+        <a
+          href={resolve("/docs/[slug]", { slug: "css-properties" })}
+          class="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+          >{strings.compare_link}</a
+        >
+      </p>
+    </div>
+    <Compare />
   </section>
 
   <section
     aria-labelledby="frameworks"
-    class="grid gap-x-10 gap-y-8 border-bs border-line py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:py-24"
+    class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-8 border-bs border-line py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-24"
   >
     <div>
-      <h2 id="frameworks" class="text-[clamp(1.75rem,3cqi,2.5rem)] display">
+      <h2 id="frameworks" class="text-[clamp(1.75rem,3.4cqi,2.75rem)] display">
         {strings.frameworks_title}
       </h2>
       <p class="mbs-4 text-lg/relaxed text-pretty max-inline-120">
         {strings.frameworks_text}
       </p>
     </div>
-    <Frameworks configs={data.configs} />
+    <Sources label={strings.framework} sources={data.configs} />
+  </section>
+
+  <section
+    aria-labelledby="native"
+    class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-8 border-bs border-line py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-24"
+  >
+    <div>
+      <h2 id="native" class="text-[clamp(1.75rem,3.4cqi,2.75rem)] display">
+        {strings.native_title}
+      </h2>
+      <p class="mbs-4 text-lg/relaxed text-pretty max-inline-120">
+        {strings.native_text}
+      </p>
+    </div>
+    <Sources label={strings.native_title} sources={data.modules} />
   </section>
 
   <section
     id="updates"
     aria-labelledby="updates-title"
-    class="grid gap-x-10 gap-y-8 border-bs border-line py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:py-24"
+    class="grid items-center gap-x-10 gap-y-8 border-bs border-line py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-24"
   >
-    <h2 id="updates-title" class="text-[clamp(1.75rem,3cqi,2.5rem)] display">
+    <h2 id="updates-title" class="text-[clamp(1.75rem,3.4cqi,2.75rem)] display">
       {strings.updates_title}
     </h2>
     <Newsletter />

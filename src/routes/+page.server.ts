@@ -2,10 +2,10 @@ import { to_html } from "@twinkleplop/core";
 import { language_loaders } from "mdsvex/highlight";
 import * as kotlin from "#docs/kotlin";
 import * as swift from "#docs/swift";
-import css from "#lib/home/app/issues.css?raw";
-import demo from "#lib/home/app/issues.html?demo";
-import html from "#lib/home/app/issues.html?raw";
-import script from "#lib/home/app/issues.ts?raw";
+import css from "#lib/home/flights/flights.css?raw";
+import html from "#lib/home/flights/flights.html?raw";
+import script from "#lib/home/flights/flights.ts?raw";
+import globe from "#lib/home/flights/globe.ts?raw";
 import spec from "#lib/home/snippets/battery.txt?raw";
 import kotlinModule from "#lib/home/snippets/BatteryModule.kt?raw";
 import swiftModule from "#lib/home/snippets/BatteryModule.swift?raw";
@@ -19,10 +19,6 @@ import type { PageServerLoad } from "./$types";
 type Language = Awaited<
   ReturnType<NonNullable<(typeof language_loaders)[string]>>
 >;
-
-const reports = import.meta.glob<
-  Record<"property" | "element" | "interface", Record<string, boolean>>
->("/src/docs/support.json", { import: "default", eager: true });
 
 async function load_language(name: string): Promise<Language> {
   const module = await language_loaders[name]?.();
@@ -38,16 +34,96 @@ function highlight(
   return { name, html: to_html(code, language.tokenize()(code)) };
 }
 
+function excerpt(source: string, start: string, end: string): string {
+  const from = source.indexOf(start);
+  const to = source.indexOf(end, from);
+  if (from === -1 || to === -1)
+    throw new Error(`The app no longer has the lines from ${start}`);
+  const lines = source
+    .slice(source.lastIndexOf("\n", from) + 1, to + end.length)
+    .split("\n");
+  const indent = /^ */.exec(lines[0] ?? "")?.[0].length ?? 0;
+  return lines.map((line) => line.slice(indent)).join("\n");
+}
+
 export const load: PageServerLoad = async () => {
-  const support = reports["/src/docs/support.json"];
-  if (support == null) throw new Error("The docs have no support report");
   const typescript = await load_language("typescript");
+  const markup = await load_language("html");
+  const styles = await load_language("css");
   return {
-    demo,
-    sources: [
-      highlight("issues.html", await load_language("html"), html),
-      highlight("issues.css", await load_language("css"), css),
-      highlight("issues.ts", typescript, script),
+    features: [
+      {
+        clip: "menu",
+        title: strings.menu_title,
+        text: strings.menu_text,
+        ...highlight(
+          "flights.html",
+          markup,
+          excerpt(html, "<select", "</select>"),
+        ),
+        ios: "UIMenu",
+        android: "AlertDialog",
+      },
+      {
+        clip: "type",
+        title: strings.type_title,
+        text: strings.type_text,
+        ...highlight(
+          "flights.html",
+          markup,
+          excerpt(html, '<input\n      type="search"', "/>"),
+        ),
+        ios: "UITextField",
+        android: "EditText",
+      },
+      {
+        clip: "scroll",
+        title: strings.scroll_title,
+        text: strings.scroll_text,
+        ...highlight(
+          "flights.css",
+          styles,
+          `${excerpt(css, "canvas {\n      animation", "}")}\n\n${excerpt(css, "@keyframes recede", "\n}")}`,
+        ),
+        ios: "UIScrollView",
+        android: "OverScroller",
+      },
+      {
+        clip: "open",
+        title: strings.open_title,
+        text: strings.open_text,
+        ...highlight(
+          "flights.ts",
+          typescript,
+          excerpt(script, "const from = boxes", "GLIDE);"),
+        ),
+        ios: "CALayer",
+        android: "ViewGroup",
+      },
+      {
+        clip: "spin",
+        title: strings.spin_title,
+        text: strings.spin_text,
+        ...highlight(
+          "globe.ts",
+          typescript,
+          `${excerpt(globe, "const gl = canvas.getContext", "!;")}\n\n${excerpt(globe, "gl.bindBuffer(gl.ARRAY_BUFFER, spots)", "land.length / 2);")}`,
+        ),
+        ios: "CAMetalLayer",
+        android: "TextureView",
+      },
+      {
+        clip: "reader",
+        title: strings.reader_title,
+        text: strings.reader_text,
+        ...highlight(
+          "flights.html",
+          markup,
+          excerpt(html, '<input\n        type="range"', "/>"),
+        ),
+        ios: "UIAccessibilityElement",
+        android: "AccessibilityNodeInfo",
+      },
     ],
     modules: [
       highlight("battery.native.ts", typescript, spec),
@@ -59,11 +135,6 @@ export const load: PageServerLoad = async () => {
       highlight("SvelteKit", typescript, sveltekit),
       highlight("Preact", typescript, preact),
       highlight(strings.no_framework, typescript, none),
-    ],
-    support: [
-      { name: strings.support_css, items: Object.entries(support.property) },
-      { name: strings.support_html, items: Object.entries(support.element) },
-      { name: strings.support_api, items: Object.entries(support.interface) },
     ],
   };
 };

@@ -337,6 +337,7 @@
         position: absolute;
         background: #fff;
         color-scheme: light;
+        block-size: calc(100% + 1px);
       }
     }
 

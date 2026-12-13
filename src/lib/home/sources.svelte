@@ -1,23 +1,24 @@
 <script lang="ts">
-  import { strings } from "./strings.ts";
-
-  const { configs }: { configs: Array<{ name: string; html: string }> } =
+  const {
+    label,
+    sources,
+  }: { label: string; sources: Array<{ name: string; html: string }> } =
     $props();
 
   const id = $props.id();
   let shown = $state(0);
 </script>
 
-<div class="border border-line">
+<div class="rounded-lg border border-line bg-wash min-inline-0">
   <fieldset class="flex flex-wrap gap-x-6 border-be border-line px-5">
-    <legend class="sr-only">{strings.framework}</legend>
-    {#each configs as { name }, index (name)}
+    <legend class="sr-only">{label}</legend>
+    {#each sources as { name }, index (name)}
       <label
         class="cursor-pointer py-3 text-[0.9375rem] text-muted transition-colors hover:text-ink has-checked:text-ink"
       >
         <input
           type="radio"
-          name="{id}-framework"
+          name="{id}-source"
           value={index}
           bind:group={shown}
           class="peer sr-only"
@@ -30,7 +31,7 @@
     {/each}
   </fieldset>
   <div class="grid">
-    {#each configs as { name, html }, index (name)}
+    {#each sources as { name, html }, index (name)}
       <!-- eslint-disable svelte/no-at-html-tags -->
       <div
         class={[

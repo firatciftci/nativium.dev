@@ -9,21 +9,14 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
-  writeFileSync,
 } from "node:fs";
-import { stripTypeScriptTypes } from "node:module";
 import path from "node:path";
+import { build } from "vite";
 import { slug } from "./src/lib/docs/slug.ts";
 
 const REPOSITORY = "https://github.com/firatciftci/nativium.git";
-const REF = "ee3cadd945314557944ce1916e626e2a4824b113";
+const REF = "21e1073bdda1a1be08bdf27638351be585ca35a2";
 const DOCS = "documentation/docs";
-const ORACLE = "tools/oracle";
-const SUPPORT = [
-  ["css-support.json", "property"],
-  ["html-support.json", "element"],
-  ["api-support.json", "interface"],
-] as const;
 const PAGE = /^\d+-.+\.md$/;
 const SLUG_LINK = /^([a-z0-9-]+)(?:#(.*))?$/;
 const HEADING = /^#{2,6} (.+)$/;
@@ -40,7 +33,7 @@ const pages = new Map<string, string>();
 
 function checkout(): string {
   const directory = path.join(import.meta.dirname, ".docs-source", REF);
-  if (existsSync(path.join(directory, ORACLE))) return directory;
+  if (existsSync(path.join(directory, DOCS))) return path.join(directory, DOCS);
   rmSync(directory, { recursive: true, force: true });
   mkdirSync(directory, { recursive: true });
   const git = (...args: Array<string>): void => {
@@ -48,35 +41,10 @@ function checkout(): string {
   };
   git("init", "--quiet");
   git("remote", "add", "origin", REPOSITORY);
-  git("sparse-checkout", "set", DOCS, ORACLE);
+  git("sparse-checkout", "set", DOCS);
   git("fetch", "--quiet", "--depth=1", "--filter=blob:none", "origin", REF);
   git("checkout", "--quiet", "FETCH_HEAD");
-  return directory;
-}
-
-function support(root: string): Record<string, Record<string, boolean>> {
-  return Object.fromEntries(
-    SUPPORT.map(([file, kind]) => {
-      const { items } = JSON.parse(
-        readFileSync(path.join(root, ORACLE, file), "utf8"),
-      ) as { items: Record<string, { chromium: boolean; status: string }> };
-      const prefix = `${kind}:`;
-      const names = Object.entries(items)
-        .filter(([key, { chromium }]) => chromium && key.startsWith(prefix))
-        .map(([key, { status }]): [string, boolean] => [
-          key.slice(prefix.length),
-          status === "supported",
-        ]);
-      return [
-        kind,
-        Object.fromEntries(
-          names.toSorted(([a], [b]) =>
-            a.replace(/^-+/, "").localeCompare(b.replace(/^-+/, "")),
-          ),
-        ),
-      ];
-    }),
-  );
+  return path.join(directory, DOCS);
 }
 
 function isDraft(file: string): boolean {
@@ -120,15 +88,27 @@ function index(): void {
   }
 }
 
-function demo(stem: string): string {
+async function demo(stem: string): Promise<string> {
   const html = readFileSync(`${stem}.html`, "utf8");
   const css = readFileSync(`${stem}.css`, "utf8").replace(
     "color-scheme: light dark;",
     "",
   );
-  const code = stripTypeScriptTypes(readFileSync(`${stem}.ts`, "utf8"));
-  const script = code.replaceAll(/^import .+\n/gm, "");
-  return `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><style>${css}</style><body>${html}<script type="module">${script}</script>`;
+  const result = await build({
+    configFile: false,
+    logLevel: "error",
+    publicDir: false,
+    build: {
+      write: false,
+      lib: { entry: `${stem}.ts`, formats: ["es"], fileName: "demo" },
+    },
+  });
+  const outputs = Array.isArray(result) ? result : [];
+  const code = outputs
+    .flatMap(({ output }) => output)
+    .find((file) => file.type === "chunk")?.code;
+  if (code == null) throw new Error(`${stem}.ts did not build`);
+  return `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><style>${css}</style><body>${html}<script type="module">${code}</script>`;
 }
 
 export function docs(source: string | undefined): Plugin {
@@ -139,16 +119,12 @@ export function docs(source: string | undefined): Plugin {
     buildStart() {
       if (isSynced) return;
       isSynced = true;
-      const root = source == null ? checkout() : path.resolve(source);
+      const from = source == null ? checkout() : path.resolve(source, DOCS);
       rmSync(content, { recursive: true, force: true });
-      cpSync(path.join(root, DOCS), content, {
+      cpSync(from, content, {
         recursive: true,
         filter: (file) => !isDraft(file),
       });
-      writeFileSync(
-        path.join(content, "support.json"),
-        JSON.stringify(support(root)),
-      );
       index();
     },
     configureServer(server) {
@@ -166,9 +142,9 @@ export function docs(source: string | undefined): Plugin {
         index();
       });
     },
-    load(id) {
+    async load(id) {
       if (!id.endsWith(".html?demo")) return;
-      return `export default ${JSON.stringify(demo(id.slice(0, -".html?demo".length)))};`;
+      return `export default ${JSON.stringify(await demo(id.slice(0, -".html?demo".length)))};`;
     },
     transform: {
       order: "pre",

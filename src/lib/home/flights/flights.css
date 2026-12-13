@@ -1,0 +1,443 @@
+:root {
+  color-scheme: dark;
+  --ink: #f3f5f3;
+  --muted: #8fa39b;
+  --line: rgb(255 255 255 / 10%);
+  --copper: #f08f5e;
+  background: #060908;
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+h1,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.list,
+.flight {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 56vh;
+  margin-top: 50vh;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 20px);
+  border-top: 1px solid var(--line);
+  border-radius: 28px 28px 0 0;
+  background: #0b110f;
+}
+
+.list > header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 20px 20px 12px;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.list select {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 8%);
+  font-size: 14px;
+}
+
+.list input {
+  grid-column: 1 / -1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 8%);
+}
+
+.list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.list li button {
+  display: grid;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 20px;
+  text-align: left;
+  transition: background 120ms;
+}
+
+.list li button:active,
+.list li button:hover {
+  background: rgb(255 255 255 / 6%);
+}
+
+b {
+  transform-origin: 0 0;
+}
+
+.codes {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.codes i {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--copper) calc(var(--part) * 100%),
+    rgb(255 255 255 / 16%) 0
+  );
+}
+
+.codes i::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: calc(var(--part) * 100% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.detail {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.flight {
+  display: none;
+}
+
+[data-view="flight"] .flight {
+  display: block;
+}
+
+[data-view="flight"] .list {
+  display: none;
+}
+
+.flight > header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 20px 0 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--ink);
+}
+
+.back:active {
+  background: rgb(255 255 255 / 10%);
+}
+
+.back svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.number {
+  flex: 1;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.route {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px 20px;
+}
+
+.route p {
+  display: grid;
+  justify-items: start;
+}
+
+.route .to {
+  justify-items: end;
+}
+
+.route b {
+  font-size: 46px;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.route span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.route time {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.profile {
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.profile dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 20px;
+}
+
+.profile dd {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.chart {
+  position: relative;
+  height: 104px;
+  margin-top: 6px;
+}
+
+.chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.area {
+  fill: rgb(255 255 255 / 5%);
+}
+
+.line {
+  fill: none;
+  stroke: rgb(255 255 255 / 30%);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.flown {
+  clip-path: inset(0 calc(100% - var(--part) * 100%) 0 0);
+}
+
+.flown .area {
+  fill: rgb(240 143 94 / 18%);
+}
+
+.flown .line {
+  stroke: var(--copper);
+}
+
+.chart i {
+  position: absolute;
+  top: 0;
+  bottom: -14px;
+  left: calc(var(--part) * 100%);
+  z-index: 1;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.chart input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.daylight {
+  height: 14px;
+  background: var(--daylight);
+}
+
+.flight ol {
+  padding: 20px;
+}
+
+.flight li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0 16px 24px;
+  color: var(--muted);
+  font-size: 15px;
+  transition: color 200ms;
+}
+
+.flight li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  transition:
+    background 200ms,
+    border-color 200ms;
+}
+
+.flight li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  bottom: -3px;
+  left: 4px;
+  width: 2px;
+  background: rgb(255 255 255 / 12%);
+}
+
+.flight li.done {
+  color: var(--ink);
+}
+
+.flight li.done::before {
+  border-color: var(--copper);
+  background: var(--copper);
+}
+
+.facts {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.facts dt {
+  font-size: 15px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: -2px;
+}
+
+@media (min-width: 900px) {
+  body {
+    font-size: 14px;
+  }
+
+  .list,
+  [data-view="flight"] .list,
+  .flight {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    display: block;
+    overflow-y: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    scrollbar-width: none;
+  }
+
+  .list,
+  [data-view="flight"] .list {
+    left: 0;
+    width: 300px;
+    border-right: 1px solid var(--line);
+  }
+
+  .flight {
+    right: 0;
+    width: 340px;
+    border-left: 1px solid var(--line);
+  }
+
+  .back {
+    display: none;
+  }
+
+  .list li button[aria-pressed="true"] {
+    background: rgb(255 255 255 / 8%);
+  }
+
+  .flight > header {
+    padding: 20px 20px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 899px) {
+    canvas {
+      animation: recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 45vh;
+    }
+  }
+}
+
+@keyframes recede {
+  to {
+    opacity: 0.25;
+    transform: translateY(-12%) scale(0.92);
+  }
+}

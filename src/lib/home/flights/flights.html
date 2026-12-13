@@ -1,0 +1,86 @@
+<canvas aria-label="Globe with the routes of nine flights" role="img"></canvas>
+<section class="list" aria-label="Flights">
+  <header>
+    <h1>Flights</h1>
+    <select aria-label="Order">
+      <option value="departure">By departure</option>
+      <option value="landing">By landing</option>
+    </select>
+    <input
+      type="search"
+      placeholder="City or flight"
+      aria-label="City or flight"
+    />
+  </header>
+  <ul></ul>
+</section>
+<article class="flight">
+  <header>
+    <button class="back" aria-label="Back to flights">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m14.5 5-7 7 7 7" />
+      </svg>
+    </button>
+    <p class="number"></p>
+    <p class="left"></p>
+  </header>
+  <div class="route">
+    <p class="from"><b></b><span></span><time></time></p>
+    <p class="to"><b></b><span></span><time></time></p>
+  </div>
+  <div class="profile">
+    <dl>
+      <div>
+        <dt>Height</dt>
+        <dd class="altitude"></dd>
+      </div>
+      <div>
+        <dt>Speed</dt>
+        <dd class="speed"></dd>
+      </div>
+      <div>
+        <dt>Local time</dt>
+        <dd class="time"></dd>
+      </div>
+    </dl>
+    <div class="chart">
+      <svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">
+        <path class="area" />
+        <path class="line" />
+      </svg>
+      <svg
+        class="flown"
+        viewBox="0 0 320 96"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path class="area" />
+        <path class="line" />
+      </svg>
+      <i></i>
+      <input
+        type="range"
+        min="0"
+        max="1"
+        step="any"
+        aria-label="Position along the route"
+      />
+    </div>
+    <div class="daylight"></div>
+  </div>
+  <ol></ol>
+  <dl class="facts">
+    <div>
+      <dt>Aircraft</dt>
+      <dd class="aircraft"></dd>
+    </div>
+    <div>
+      <dt>Distance</dt>
+      <dd class="distance"></dd>
+    </div>
+    <div>
+      <dt>Seat</dt>
+      <dd class="seat"></dd>
+    </div>
+  </dl>
+</article>
