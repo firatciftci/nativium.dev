@@ -42,7 +42,40 @@
   ];
 </script>
 
-<div class="overflow-x-auto">
+<div class="grid gap-8 md:hidden">
+  {#each ROWS as { name, cells } (name)}
+    <div>
+      <h3 class="text-[0.9375rem] text-muted">{name}</h3>
+      <dl
+        class="mbs-3 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] text-[0.9375rem]/snug"
+      >
+        {#each cells as cell, index (index)}
+          <div
+            class={[
+              "col-span-2 grid grid-cols-subgrid gap-x-4 px-4 py-3",
+              {
+                "rounded-lg bg-wash font-medium text-ink": index === 0,
+                "border-bs border-line": index > 1,
+              },
+            ]}
+          >
+            <dt
+              class={{
+                "font-semibold": index === 0,
+                "text-muted": index !== 0,
+              }}
+            >
+              {COLUMNS[index]}
+            </dt>
+            <dd>{cell}</dd>
+          </div>
+        {/each}
+      </dl>
+    </div>
+  {/each}
+</div>
+
+<div class="overflow-x-auto max-md:hidden">
   <table
     class="table-fixed border-collapse text-start text-[0.9375rem]/snug inline-full min-inline-160"
   >
