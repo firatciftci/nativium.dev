@@ -87,7 +87,9 @@ export const strings = {
   table_framework: "Framework",
   table_apis: "Native code",
   table_apis_web: "Swift and Kotlin plugins",
-  table_apis_modules: "Swift and Kotlin modules",
+  table_apis_modules:
+    "Swift and Kotlin modules and views that each declare a web version",
+  table_apis_rn: "Turbo Modules written in Objective-C++ on iOS",
   table_web: "On the web",
   table_web_view: "Web view",
   table_write_web: "HTML and CSS",

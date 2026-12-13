@@ -27,7 +27,7 @@
       name: strings.table_apis,
       cells: [
         strings.table_apis_modules,
-        strings.table_apis_modules,
+        strings.table_apis_rn,
         strings.table_apis_web,
       ],
     },
