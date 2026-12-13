@@ -48,7 +48,7 @@
   let section = $state<HTMLElement>();
   let isNear = $state(false);
   let isVisible = $state(false);
-  let time = $state(5.5);
+  let time = $state(0);
   const videos = $state<Array<HTMLVideoElement>>([]);
 
   $effect(() => {
