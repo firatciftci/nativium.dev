@@ -1,55 +1,69 @@
 import { to_html } from "@twinkleplop/core";
 import { language_loaders } from "mdsvex/highlight";
-import android from "#lib/home/captures/android.mp4";
-import ios from "#lib/home/captures/ios.mp4";
+import * as kotlin from "#docs/kotlin";
+import * as swift from "#docs/swift";
+import css from "#lib/home/app/issues.css?raw";
+import demo from "#lib/home/app/issues.html?demo";
+import html from "#lib/home/app/issues.html?raw";
+import script from "#lib/home/app/issues.ts?raw";
+import spec from "#lib/home/snippets/battery.txt?raw";
+import kotlinModule from "#lib/home/snippets/BatteryModule.kt?raw";
+import swiftModule from "#lib/home/snippets/BatteryModule.swift?raw";
+import none from "#lib/home/snippets/none.txt?raw";
+import preact from "#lib/home/snippets/preact.txt?raw";
+import svelte from "#lib/home/snippets/svelte.txt?raw";
+import sveltekit from "#lib/home/snippets/sveltekit.txt?raw";
+import { strings } from "#lib/home/strings.js";
 import type { PageServerLoad } from "./$types";
 
-const files = import.meta.glob<string>(
-  "/src/docs/*/examples/daylight/daylight.{html,css,ts}",
-  { query: "?raw", import: "default", eager: true },
-);
-const demos = import.meta.glob<string>("/src/docs/*/examples/daylight/*.html", {
-  query: "?demo",
-  import: "default",
-  eager: true,
-});
-const captures = import.meta.glob<string>(
-  "/src/docs/*/examples/daylight/daylight.*.webp",
-  { query: "?url", import: "default", eager: true },
-);
+type Language = Awaited<
+  ReturnType<NonNullable<(typeof language_loaders)[string]>>
+>;
 
-function pick(record: Record<string, string>, name: string): string {
-  for (const [file, value] of Object.entries(record))
-    if (file.endsWith(`/${name}`)) return value;
-  throw new Error(`The docs have no example file named ${name}`);
+const reports = import.meta.glob<
+  Record<"property" | "element" | "interface", Record<string, boolean>>
+>("/src/docs/support.json", { import: "default", eager: true });
+
+async function load_language(name: string): Promise<Language> {
+  const module = await language_loaders[name]?.();
+  if (module == null) throw new Error(`There is no ${name} highlighter`);
+  return module;
 }
 
-async function highlight(
-  language: "html" | "css" | "typescript",
+function highlight(
+  name: string,
+  language: Pick<Language, "tokenize">,
   code: string,
-): Promise<string> {
-  const module = await language_loaders[language]?.();
-  if (module == null) throw new Error(`There is no ${language} highlighter`);
-  return to_html(code, module.tokenize()(code));
+): { name: string; html: string } {
+  return { name, html: to_html(code, language.tokenize()(code)) };
 }
 
 export const load: PageServerLoad = async () => {
-  const html = pick(files, "daylight.html");
-  const css = pick(files, "daylight.css");
-  const script = pick(files, "daylight.ts");
+  const support = reports["/src/docs/support.json"];
+  if (support == null) throw new Error("The docs have no support report");
+  const typescript = await load_language("typescript");
   return {
+    demo,
     sources: [
-      { name: "daylight.html", html: await highlight("html", html) },
-      { name: "daylight.css", html: await highlight("css", css) },
-      { name: "daylight.ts", html: await highlight("typescript", script) },
+      highlight("issues.html", await load_language("html"), html),
+      highlight("issues.css", await load_language("css"), css),
+      highlight("issues.ts", typescript, script),
     ],
-    demo: pick(demos, "daylight.html"),
-    captures: {
-      ios: { video: ios, poster: pick(captures, "daylight.ios.webp") },
-      android: {
-        video: android,
-        poster: pick(captures, "daylight.android.webp"),
-      },
-    },
+    modules: [
+      highlight("battery.native.ts", typescript, spec),
+      highlight("ios/BatteryModule.swift", swift, swiftModule),
+      highlight("android/BatteryModule.kt", kotlin, kotlinModule),
+    ],
+    configs: [
+      highlight("Svelte", typescript, svelte),
+      highlight("SvelteKit", typescript, sveltekit),
+      highlight("Preact", typescript, preact),
+      highlight(strings.no_framework, typescript, none),
+    ],
+    support: [
+      { name: strings.support_css, items: Object.entries(support.property) },
+      { name: strings.support_html, items: Object.entries(support.element) },
+      { name: strings.support_api, items: Object.entries(support.interface) },
+    ],
   };
 };

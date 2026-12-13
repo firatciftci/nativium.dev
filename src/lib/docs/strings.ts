@@ -11,6 +11,7 @@ export const strings = {
   web: "Web",
   example_label: "Running example",
   example_shot: "The example on {platform}",
+  pages: "Pages",
   edit_page: "Edit this page on GitHub",
   next_page: "Next",
   previous_page: "Previous",

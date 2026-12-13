@@ -6,13 +6,7 @@ export const entries: EntryGenerator = () =>
   pages.map(({ slug }) => ({ slug }));
 
 function link(entry: (typeof pages)[number] | undefined) {
-  return entry == null
-    ? null
-    : {
-        slug: entry.slug,
-        title: entry.title,
-        weave: sections.findIndex(({ title }) => title === entry.section),
-      };
+  return entry == null ? null : { slug: entry.slug, title: entry.title };
 }
 
 export const load: PageLoad = async ({ params }) => {

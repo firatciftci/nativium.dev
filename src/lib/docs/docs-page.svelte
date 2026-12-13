@@ -11,7 +11,6 @@
   import Chapter from "./chapter.svelte";
   import { setPageState } from "./examples.ts";
   import { strings } from "./strings.ts";
-  import Weave from "./weave.svelte";
 
   const {
     title,
@@ -27,8 +26,8 @@
     slug: string;
     chapter: { title: string; pages: Array<{ slug: string; title: string }> };
     path: string;
-    previous: { slug: string; title: string; weave: number } | null;
-    next: { slug: string; title: string; weave: number } | null;
+    previous: { slug: string; title: string } | null;
+    next: { slug: string; title: string } | null;
     plugin_data?: PluginData;
     children: Snippet;
   } = $props();
@@ -54,7 +53,7 @@
     current={slug}
     {headings}
   />
-  <main id="main" class="pbs-10 min-inline-0 max-md:pbs-6">
+  <main id="main" class="pbs-10 pbe-24 min-inline-0 lg:pbe-12 max-md:pbs-6">
     <article data-pagefind-body class="docs">
       <h1 class="page-title">{title}</h1>
       {@render children()}
@@ -66,37 +65,32 @@
         >{strings.edit_page}</a
       >
     </p>
+    <nav
+      aria-label={strings.pages}
+      class="mbs-10 grid grid-cols-2 gap-6 border-bs border-line max-inline-216"
+    >
+      {#each [{ page: previous, label: strings.previous_page, rel: "prev" }, { page: next, label: strings.next_page, rel: "next" }] as { page, label, rel } (rel)}
+        {#if page != null}
+          <a
+            href={resolve("/docs/[slug]", { slug: page.slug })}
+            {rel}
+            class={[
+              "group py-6 no-underline",
+              { "col-start-2 text-end": rel === "next" },
+            ]}
+          >
+            <span class="block text-[0.9375rem] text-muted">{label}</span>
+            <span
+              data-title
+              class="mbs-1 inline-block text-xl font-semibold text-ink transition-colors group-hover:text-web"
+              >{page.title}</span
+            >
+          </a>
+        {/if}
+      {/each}
+    </nav>
   </main>
 </div>
-
-{#if next != null}
-  <a
-    href={resolve("/docs/[slug]", { slug: next.slug })}
-    rel="next"
-    aria-label="{strings.next_page}: {next.title}"
-    class="group relative mbs-20 flex items-end overflow-hidden bg-[#070a09] no-underline block-[clamp(16rem,46vh,30rem)]"
-  >
-    <Weave
-      index={next.weave}
-      size={22}
-      class="cloth absolute inset-0 block-full inline-full"
-    />
-    <span
-      class="absolute inset-0 bg-linear-to-t from-[#070a09] via-[#070a09]/70 to-[#070a09]/10"
-    ></span>
-    <span
-      class="relative mx-auto px-5 pbe-10 inline-full max-inline-384 md:px-10 md:pbe-14"
-    >
-      <span
-        data-title
-        class="inline-block display text-[clamp(2.5rem,7vw,6rem)] text-[#f6f4f0]"
-        >{next.title}</span
-      >
-    </span>
-  </a>
-{:else if previous != null}
-  <div class="mbs-20"></div>
-{/if}
 
 <button
   type="button"
@@ -120,19 +114,5 @@
   .page-title {
     inline-size: fit-content;
     view-transition-name: page-title;
-  }
-
-  a :global(.cloth) {
-    transition: scale 1.2s var(--ease-settle);
-  }
-
-  a:hover :global(.cloth) {
-    scale: 1.04;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    a:hover :global(.cloth) {
-      scale: none;
-    }
   }
 </style>

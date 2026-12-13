@@ -8,7 +8,7 @@
 
 </div>
 
-The site is a static SvelteKit app. On the home page, one WebGL scene draws green threads for the web and copper threads for native, woven into one cloth. Docs under `/docs` come from the Markdown in the `documentation/docs` folder of the Nativium repository, so you change their text there.
+The site is a static SvelteKit app. The home page takes a running iOS and Android app apart into its native views and lists which parts of the web platform Nativium supports. Docs under `/docs` come from the Markdown in the `documentation/docs` folder of the Nativium repository, so that is where you change their text.
 
 ## Develop
 
@@ -34,7 +34,7 @@ pnpm dev
 
 ## Docs
 
-The site builds the docs from [firatciftci/nativium](https://github.com/firatciftci/nativium) at the commit that `REF` in `docs.ts` names. When Vite starts, it makes a shallow, sparse clone of that commit into `.docs-source` and copies the pages into `src/docs`. The first build at a new `REF` needs the network. To publish a docs change, set `REF` to a newer commit and push it to `main`.
+The site builds the docs from [firatciftci/nativium](https://github.com/firatciftci/nativium) at the commit that `REF` in `docs.ts` names. When Vite starts, it makes a shallow, sparse clone of that commit into `.docs-source` and copies the pages into `src/docs`. The lists on the home page come from the support reports in `tools/oracle` at the same commit. The first build at a new `REF` needs the network. To publish a docs change, set `REF` to a newer commit, then push it to `main`.
 
 To see a docs change before it lands, set `DOCS_SOURCE` to the path of your Nativium checkout, either in the environment or in `.env`. The site then reads that checkout instead of the clone (`pnpm dev` reloads the page whenever you save a file).
 
@@ -54,7 +54,6 @@ The build also writes `llms.txt` and `llms-full.txt` for AI tools, and Pagefind 
 | -------------------- | ------------------------------------------------------------------------------------- |
 | `docs.ts`            | The Vite plugin that fetches the docs, and the mdsvex plugins for links and alerts    |
 | `src/routes`         | The home page, the docs pages, the error page, and the files for AI tools             |
-| `src/lib/silk`       | The threads on the home page                                                          |
 | `src/lib/home`       | The sections of the home page                                                         |
 | `src/lib/devices`    | The browser window and the phones                                                     |
 | `src/lib/docs`       | The docs page, the examples, and the Swift and Kotlin grammars for highlighting       |

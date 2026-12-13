@@ -168,7 +168,7 @@
         aria-activedescendant={results.length > 0
           ? `result-${selected}`
           : undefined}
-        class="flex-1 bg-transparent display text-[clamp(1.75rem,5vw,4rem)] leading-tight outline-none min-inline-0 placeholder:text-muted/55 [&::-webkit-search-cancel-button]:appearance-none"
+        class="flex-1 bg-transparent text-[clamp(1.5rem,3cqi,2.25rem)] display leading-tight outline-none min-inline-0 placeholder:text-muted/55 [&::-webkit-search-cancel-button]:appearance-none"
       />
       <button
         type="button"
@@ -193,7 +193,7 @@
       >
         {#each sections as section (section.title)}
           <section>
-            <h2 class="display text-[1.625rem]">{section.title}</h2>
+            <h2 class="text-lg font-semibold text-ink">{section.title}</h2>
             <ul class="mbs-3">
               {#each section.pages as { slug, title } (slug)}
                 <li>
@@ -225,7 +225,7 @@
             onpointermove={() => {
               selected = index;
             }}
-            class="-mx-4 block rounded-xl px-4 py-3 no-underline aria-selected:bg-wash"
+            class="-mx-4 block rounded-md px-4 py-3 no-underline aria-selected:bg-wash"
           >
             <span data-title class="block font-medium text-ink"
               >{result.title}</span

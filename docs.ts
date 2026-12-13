@@ -9,6 +9,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  writeFileSync,
 } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import path from "node:path";
@@ -17,6 +18,12 @@ import { slug } from "./src/lib/docs/slug.ts";
 const REPOSITORY = "https://github.com/firatciftci/nativium.git";
 const REF = "ee3cadd945314557944ce1916e626e2a4824b113";
 const DOCS = "documentation/docs";
+const ORACLE = "tools/oracle";
+const SUPPORT = [
+  ["css-support.json", "property"],
+  ["html-support.json", "element"],
+  ["api-support.json", "interface"],
+] as const;
 const PAGE = /^\d+-.+\.md$/;
 const SLUG_LINK = /^([a-z0-9-]+)(?:#(.*))?$/;
 const HEADING = /^#{2,6} (.+)$/;
@@ -33,7 +40,7 @@ const pages = new Map<string, string>();
 
 function checkout(): string {
   const directory = path.join(import.meta.dirname, ".docs-source", REF);
-  if (existsSync(path.join(directory, DOCS))) return path.join(directory, DOCS);
+  if (existsSync(path.join(directory, ORACLE))) return directory;
   rmSync(directory, { recursive: true, force: true });
   mkdirSync(directory, { recursive: true });
   const git = (...args: Array<string>): void => {
@@ -41,10 +48,35 @@ function checkout(): string {
   };
   git("init", "--quiet");
   git("remote", "add", "origin", REPOSITORY);
-  git("sparse-checkout", "set", DOCS);
+  git("sparse-checkout", "set", DOCS, ORACLE);
   git("fetch", "--quiet", "--depth=1", "--filter=blob:none", "origin", REF);
   git("checkout", "--quiet", "FETCH_HEAD");
-  return path.join(directory, DOCS);
+  return directory;
+}
+
+function support(root: string): Record<string, Record<string, boolean>> {
+  return Object.fromEntries(
+    SUPPORT.map(([file, kind]) => {
+      const { items } = JSON.parse(
+        readFileSync(path.join(root, ORACLE, file), "utf8"),
+      ) as { items: Record<string, { chromium: boolean; status: string }> };
+      const prefix = `${kind}:`;
+      const names = Object.entries(items)
+        .filter(([key, { chromium }]) => chromium && key.startsWith(prefix))
+        .map(([key, { status }]): [string, boolean] => [
+          key.slice(prefix.length),
+          status === "supported",
+        ]);
+      return [
+        kind,
+        Object.fromEntries(
+          names.toSorted(([a], [b]) =>
+            a.replace(/^-+/, "").localeCompare(b.replace(/^-+/, "")),
+          ),
+        ),
+      ];
+    }),
+  );
 }
 
 function isDraft(file: string): boolean {
@@ -107,12 +139,16 @@ export function docs(source: string | undefined): Plugin {
     buildStart() {
       if (isSynced) return;
       isSynced = true;
-      const from = source == null ? checkout() : path.resolve(source, DOCS);
+      const root = source == null ? checkout() : path.resolve(source);
       rmSync(content, { recursive: true, force: true });
-      cpSync(from, content, {
+      cpSync(path.join(root, DOCS), content, {
         recursive: true,
         filter: (file) => !isDraft(file),
       });
+      writeFileSync(
+        path.join(content, "support.json"),
+        JSON.stringify(support(root)),
+      );
       index();
     },
     configureServer(server) {

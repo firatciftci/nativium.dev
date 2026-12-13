@@ -12,7 +12,7 @@
   action={ENDPOINT}
   method="post"
   target="_blank"
-  class="mbs-8"
+  class="max-inline-120"
   onsubmit={async (event) => {
     event.preventDefault();
     if (phase === "sending") return;
@@ -42,13 +42,13 @@
         placeholder="you@example.com"
         aria-label={strings.email_label}
         aria-describedby="{id}-status"
-        class="flex-1 appearance-none rounded-lg border border-line bg-page/80 px-4 text-ink transition-colors block-12 min-inline-0 placeholder:text-muted hover:border-muted max-sm:flex-none"
+        class="flex-1 appearance-none rounded-md border border-line bg-page px-4 text-ink transition-colors block-12 min-inline-0 placeholder:text-muted hover:border-muted max-sm:flex-none"
       />
       <button
         type="submit"
         disabled={phase === "sending"}
         aria-busy={phase === "sending"}
-        class="rounded-lg bg-ink px-5 font-semibold text-page transition-opacity duration-150 block-12 hover:opacity-85 disabled:opacity-60"
+        class="rounded-md bg-ink px-5 font-semibold text-page transition-opacity duration-150 block-12 hover:opacity-85 disabled:opacity-60"
         >{phase === "sending" ? strings.signing_up : strings.sign_up}</button
       >
     </div>

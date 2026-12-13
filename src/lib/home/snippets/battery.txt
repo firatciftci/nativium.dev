@@ -1,0 +1,7 @@
+import { defineModule } from "@nativium/core/native";
+
+export interface Battery {
+  level(): Promise<number>;
+}
+
+export default defineModule<Battery>("Battery", {});

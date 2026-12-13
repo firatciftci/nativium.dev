@@ -6,7 +6,6 @@
   import Lockup from "#lib/components/lockup.svelte";
   import ThemeToggle from "#lib/components/theme-toggle.svelte";
   import { contents } from "#lib/contents.svelte.js";
-  import Weave from "#lib/docs/weave.svelte";
 
   const isDocs = $derived(page.url.pathname.startsWith("/docs"));
 </script>
@@ -17,7 +16,7 @@
     {
       "sticky inset-bs-0 bg-page after:pointer-events-none after:absolute after:inset-x-0 after:inset-bs-full after:bg-linear-to-b after:from-page after:to-transparent after:block-6":
         isDocs,
-      relative: !isDocs,
+      "relative mx-auto inline-full max-inline-360": !isDocs,
     },
   ]}
 >
@@ -44,11 +43,8 @@
         >
           {section.title}
           {#if isCurrent}
-            <Weave
-              index={section.weave}
-              size={4}
-              class="selvage absolute inset-s-0 inset-be-0 block-2 inline-full"
-            />
+            <span class="current absolute inset-x-0 inset-be-0 bg-ink block-0.5"
+            ></span>
           {/if}
         </a>
       {/each}
@@ -90,7 +86,7 @@
 </header>
 
 <style>
-  header :global(.selvage) {
-    view-transition-name: selvage;
+  .current {
+    view-transition-name: current-section;
   }
 </style>

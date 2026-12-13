@@ -1,44 +1,18 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import type { Shot } from "#lib/silk/scene.js";
   import Newsletter from "#lib/components/newsletter.svelte";
-  import Day from "#lib/home/day.svelte";
-  import { features } from "#lib/home/features.js";
+  import Devices from "#lib/home/devices.svelte";
+  import Frameworks from "#lib/home/frameworks.svelte";
+  import Inspector from "#lib/home/inspector.svelte";
   import Source from "#lib/home/source.svelte";
   import { strings } from "#lib/home/strings.js";
-  import Silk from "#lib/silk/silk.svelte";
+  import Support from "#lib/home/support.svelte";
   import type { PageData } from "./$types";
 
   const { data }: { data: PageData } = $props();
 
   const TITLE = "Nativium • The mobile web platform, implemented natively";
   const SITE = "https://nativium.dev";
-  const HERO = {
-    eye: [-2.05, -1.15, 5],
-    target: [-1.85, -0.75, 0],
-    spin: -0.55,
-    fade: 1,
-  } satisfies Shot;
-  const WEAVE = {
-    eye: [0.1, -0.6, 1],
-    target: [0, 0, 0],
-    spin: -0.3,
-    fade: 0.3,
-  } satisfies Shot;
-  const REST = { ...WEAVE, eye: [0.1, -0.4, 1.6], fade: 0 } satisfies Shot;
-  const CLOSE = {
-    eye: [-2, 0.3, 5.4],
-    target: [-2, 0.2, 0],
-    spin: 0.5,
-    fade: 1,
-  } satisfies Shot;
-
-  let hero: HTMLElement;
-  let weave: HTMLElement;
-  let day: HTMLElement;
-  let platform: HTMLElement;
-  let frameworks: HTMLElement;
-  let close: HTMLElement;
 </script>
 
 <svelte:head>
@@ -57,119 +31,99 @@
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
-<main id="main" class="landing relative isolate -mbs-18">
-  <Silk
-    marks={() => [
-      {
-        element: hero,
-        wide: HERO,
-        tall: { ...HERO, eye: [-0.5, -2.5, 6.8], target: [-0.4, -2.1, 0] },
-      },
-      { element: weave, wide: WEAVE, tall: WEAVE },
-      { element: day, wide: REST, tall: REST },
-      { element: platform, wide: REST, tall: REST },
-      { element: frameworks, wide: REST, tall: REST },
-      {
-        element: close,
-        wide: CLOSE,
-        tall: { ...CLOSE, eye: [-0.5, -2.1, 7], target: [-0.5, -1.9, 0] },
-      },
-    ]}
-  />
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 inset-bs-0 -z-10 bg-linear-to-b from-page to-transparent block-32"
-  ></div>
-
+<main id="main" class="landing mx-auto px-5 max-inline-360 md:px-10">
   <section
-    bind:this={hero}
-    class="mx-auto flex flex-col justify-end px-5 pbe-[max(3rem,7svh)] max-inline-384 min-block-svh md:px-10"
+    class="grid items-center gap-x-10 gap-y-12 pbs-10 pbe-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:pbs-0 lg:min-block-[calc(100svh-4.5rem)]"
   >
-    <h1 class="display text-[clamp(2.75rem,6.6vw,6.75rem)] max-inline-[11.5em]">
-      The mobile web platform, implemented natively.
-    </h1>
-    <a
-      href={resolve("/docs")}
-      class="mbs-8 grid place-items-center self-start rounded-lg bg-ink px-6 font-semibold text-page no-underline transition-colors duration-150 block-12 hover:bg-white md:mbs-10"
-      >{strings.start}</a
-    >
+    <div>
+      <h1 class="text-[clamp(2.5rem,4.1cqi,3.75rem)] display">
+        The mobile web platform, implemented natively.
+      </h1>
+      <p class="mbs-6 text-lg/relaxed text-pretty max-inline-136">
+        {strings.lead}
+      </p>
+      <div class="mbs-8 flex gap-3">
+        <a
+          href={resolve("/docs")}
+          class="grid place-items-center rounded-md bg-ink px-5 font-semibold text-page no-underline transition-colors duration-150 block-11 hover:bg-white"
+          >{strings.start}</a
+        >
+        <a
+          href="https://github.com/firatciftci/nativium"
+          class="grid place-items-center rounded-md border border-line px-5 font-semibold text-ink no-underline transition-colors duration-150 block-11 hover:border-muted"
+          >GitHub</a
+        >
+      </div>
+      <p class="mbs-6 text-[0.9375rem] text-muted">{strings.status}</p>
+    </div>
+    <Inspector />
   </section>
 
-  <section
-    bind:this={weave}
-    class="mx-auto grid place-items-center px-5 block-[130svh] max-inline-384 md:px-10"
-  >
-    <h2
-      class="text-center display text-[clamp(2.5rem,6vw,6rem)] max-inline-[13em]"
-    >
-      {strings.drawn_title}
+  <section aria-labelledby="app" class="border-bs border-line py-16 lg:py-24">
+    <h2 id="app" class="text-[clamp(1.75rem,3cqi,2.5rem)] display">
+      {strings.app_title}
     </h2>
-  </section>
-
-  <div bind:this={day}>
-    <Day demo={data.demo} captures={data.captures} />
-  </div>
-
-  <section
-    aria-labelledby="source"
-    class="mx-auto px-5 py-20 max-inline-384 md:px-10 lg:py-32"
-  >
-    <h2 id="source" class="display text-[clamp(2rem,4vw,3.75rem)]">
-      {strings.source_title}
-    </h2>
-    <div class="mbs-8 lg:mbs-12">
-      <Source sources={data.sources} />
+    <div class="mbs-10">
+      <Devices demo={data.demo} />
+    </div>
+    <div class="mbs-14">
+      <Source label={strings.source_label} sources={data.sources} />
     </div>
   </section>
 
   <section
-    bind:this={platform}
-    aria-labelledby="platform"
-    class="mx-auto px-5 py-20 max-inline-384 md:px-10 lg:py-32"
+    aria-labelledby="support"
+    class="border-bs border-line py-16 lg:py-24"
   >
-    <h2 id="platform" class="display text-[clamp(2rem,4vw,3.75rem)]">
-      {strings.features_title}
+    <h2 id="support" class="text-[clamp(1.75rem,3cqi,2.5rem)] display">
+      {strings.support_title}
     </h2>
-    <ul
-      class="mbs-8 flex flex-wrap gap-x-[0.9em] gap-y-[0.15em] text-[clamp(1.375rem,2.9vw,2.75rem)] lg:mbs-12"
-    >
-      {#each features as [name, slug] (name)}
-        <li>
-          <a
-            href={resolve("/docs/[slug]", { slug })}
-            class="display text-muted no-underline transition-colors duration-200 hover:text-ink"
-            >{name}</a
-          >
-        </li>
-      {/each}
-    </ul>
-    <p
-      bind:this={frameworks}
-      class="mbs-20 border-bs border-line pbs-10 display text-[clamp(2rem,4vw,3.75rem)] lg:mbs-32"
-    >
-      {strings.frameworks_title}
+    <p class="mbs-4 mbe-10 text-lg/relaxed text-pretty max-inline-160">
+      {strings.support_text}
     </p>
+    <Support kinds={data.support} />
   </section>
 
   <section
-    bind:this={close}
+    aria-labelledby="native"
+    class="border-bs border-line py-16 lg:py-24"
+  >
+    <h2 id="native" class="text-[clamp(1.75rem,3cqi,2.5rem)] display">
+      {strings.native_title}
+    </h2>
+    <p class="mbs-4 mbe-10 text-lg/relaxed text-pretty max-inline-160">
+      {strings.native_text}
+    </p>
+    <Source label={strings.native_title} sources={data.modules} />
+  </section>
+
+  <section
+    aria-labelledby="frameworks"
+    class="grid gap-x-10 gap-y-8 border-bs border-line py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:py-24"
+  >
+    <div>
+      <h2 id="frameworks" class="text-[clamp(1.75rem,3cqi,2.5rem)] display">
+        {strings.frameworks_title}
+      </h2>
+      <p class="mbs-4 text-lg/relaxed text-pretty max-inline-120">
+        {strings.frameworks_text}
+      </p>
+    </div>
+    <Frameworks configs={data.configs} />
+  </section>
+
+  <section
     id="updates"
     aria-labelledby="updates-title"
-    class="mx-auto flex flex-col justify-center px-5 py-24 max-inline-384 min-block-svh md:px-10 max-lg:justify-end"
+    class="grid gap-x-10 gap-y-8 border-bs border-line py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:py-24"
   >
-    <div class="max-inline-120">
-      <h2
-        id="updates-title"
-        class="display text-[clamp(2.25rem,4.4vw,4.25rem)]"
-      >
-        {strings.updates_title}
-      </h2>
-      <p class="mbs-5 text-lg">{strings.status}</p>
-      <Newsletter />
-    </div>
+    <h2 id="updates-title" class="text-[clamp(1.75rem,3cqi,2.5rem)] display">
+      {strings.updates_title}
+    </h2>
+    <Newsletter />
   </section>
   <footer
-    class="mx-auto flex items-center justify-between gap-x-10 px-5 pbe-[calc(2rem+env(safe-area-inset-bottom))] text-[0.9375rem] max-inline-384 md:px-10"
+    class="flex items-center justify-between gap-x-10 border-bs border-line pbs-8 pbe-[calc(2rem+env(safe-area-inset-bottom))] text-[0.9375rem]"
   >
     <a
       href="https://github.com/firatciftci/nativium"
