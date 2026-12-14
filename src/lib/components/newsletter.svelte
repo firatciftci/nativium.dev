@@ -29,7 +29,7 @@
   }}
 >
   <input type="hidden" name="embed" value="1" />
-  <input type="hidden" name="tag" value="sveltenative" />
+  <input type="hidden" name="tag" value="nativium" />
   {#if phase !== "done"}
     <div class="flex gap-3 max-sm:flex-col">
       <input
