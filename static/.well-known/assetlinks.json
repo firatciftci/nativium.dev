@@ -1,1 +1,12 @@
-[{"relation":["delegate_permission/common.get_login_creds"],"target":{"namespace":"android_app","package_name":"dev.nativium.pushcheck","sha256_cert_fingerprints":["60:EA:AB:83:33:8C:D0:3D:BD:97:BE:14:39:A3:3C:3C:9A:48:D3:9C:BB:70:04:61:13:3E:8B:14:E7:C1:61:D9"]}}]
+[
+  {
+    "relation": ["delegate_permission/common.get_login_creds"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.nativium.pushcheck",
+      "sha256_cert_fingerprints": [
+        "60:EA:AB:83:33:8C:D0:3D:BD:97:BE:14:39:A3:3C:3C:9A:48:D3:9C:BB:70:04:61:13:3E:8B:14:E7:C1:61:D9"
+      ]
+    }
+  }
+]
