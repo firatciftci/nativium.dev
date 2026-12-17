@@ -43,12 +43,13 @@ jobs:
       - name: Deploy the preview
         id: deploy
         env:
+          SITE_WORKER: "1"
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           BRANCH: ${{ github.head_ref }}
         run: |
           name=$(printf '%s' "$BRANCH" | tr -c 'a-zA-Z0-9-' '-' | tr '[:upper:]' '[:lower:]' | cut -c1-40 | sed 's/-*$//')
-          pnpm exec cf previews deploy ./build --preview-name "$name" 2>&1 | tee deploy.log
+          pnpm exec cf previews deploy --preview-name "$name" 2>&1 | tee deploy.log
           url=$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' deploy.log | head -n 1)
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"

@@ -5,6 +5,7 @@ const config: KnipConfig = {
     "src/lib/**/*.{svelte,ts}",
     "src/app.css",
     "cloudflare.config.ts",
+    "src/worker.ts",
     "scripts/*.ts",
   ],
   compilers: {

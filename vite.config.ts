@@ -1,3 +1,4 @@
+import { cloudflare } from "@cloudflare/vite-plugin";
 import { anchors } from "@mdsvex/plugin-anchors";
 import { callouts } from "@mdsvex/plugin-callouts";
 import { link_check } from "@mdsvex/plugin-link-check";
@@ -15,6 +16,9 @@ import * as swift from "./src/lib/docs/swift.ts";
 import * as text from "./src/lib/docs/text.ts";
 
 export default defineConfig(({ command, mode }) => {
+  const { SITE_WORKER } = loadEnv(mode, import.meta.dirname, "SITE_");
+  if (SITE_WORKER === "1")
+    return { publicDir: "build", plugins: [cloudflare()] };
   const isStrict = command === "build";
   const { DOCS_SOURCE } = loadEnv(mode, import.meta.dirname, "DOCS_");
   return {
