@@ -15,7 +15,7 @@ import { build } from "vite";
 import { slug } from "./src/lib/docs/slug.ts";
 
 const REPOSITORY = "https://github.com/firatciftci/nativium.git";
-const REF = "3359908d9b2421af1eb64587b55597ee3cc3a725";
+const REF = "8bbcc42505b6a3d4c2dbf81cd7dec164ba419dc8";
 const DOCS = "documentation/docs";
 const PAGE = /^\d+-.+\.md$/;
 const SLUG_LINK = /^([a-z0-9-]+)(?:#(.*))?$/;
