@@ -12,7 +12,7 @@ The site is a static SvelteKit app. The home page runs Nativium's engine in the 
 
 ## Develop
 
-You need Node.js (the version in `.nvmrc`) and pnpm (the version in `packageManager` in `package.json`).
+You need Node.js (the version in `.node-version`) and pnpm (the version in `packageManager` in `package.json`).
 
 ```sh
 pnpm install
