@@ -21,7 +21,7 @@ export const strings = {
     "The Rust core plays CSS animations, including the ones tied to scroll position.",
   open_title: "Layout is synchronous",
   open_text:
-    "Your code runs on the main thread with no bridge, so you can measure an element, move it, and animate it in one frame.",
+    "Your code can measure an element, move it, and start its animation in the same frame, as it can in a browser.",
   spin_title: "WebGL and WebGPU draw on the GPU",
   spin_text:
     "WebGL runs on ANGLE and WebGPU on Dawn, the libraries Chrome uses.",
@@ -70,7 +70,7 @@ export const strings = {
     "One core computes styles, layout, animations, and the accessibility tree on both platforms.",
   stack_rust_link: "CSS properties",
   stack_hermes:
-    "Your TypeScript is compiled to bytecode and runs on the main thread, with no bridge to the views.",
+    "Your TypeScript is compiled to bytecode when you build, so the app doesn't have to compile it at launch.",
   stack_hermes_link: "Web APIs",
   stack_views: "Elements become native views, layers, and controls.",
   stack_views_name: "UIKit and Android Views",
