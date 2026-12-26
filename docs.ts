@@ -9,6 +9,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  writeFileSync,
 } from "node:fs";
 import path from "node:path";
 import { build } from "vite";
@@ -26,6 +27,7 @@ const FILE_COMMENT =
 
 const ALERT = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|LEGACY|DETAILS)\][ \t]*/;
 const CALLOUTS = new Set(["note", "tip", "important", "warning", "caution"]);
+const CREATE_COMMAND = /^pnpm create nativium.*$/gm;
 const BREAKS = new Set(["soft_break", "hard_break"]);
 
 const content = path.join(import.meta.dirname, "src", "docs");
@@ -69,6 +71,17 @@ function headingIds(file: string): Set<string> {
     ids.add(unique);
   }
   return ids;
+}
+
+function hideUnclaimedCommand(file: string): void {
+  const text = readFileSync(file, "utf8");
+  const shown = text
+    .replaceAll(
+      CREATE_COMMAND,
+      "# Comes with the first release: Nativium isn't on npm yet",
+    )
+    .replace(" `pnpm create nativium` runs the same command.", "");
+  if (shown !== text) writeFileSync(file, shown);
 }
 
 function index(): void {
@@ -126,6 +139,7 @@ export function docs(source: string | undefined): Plugin {
         filter: (file) => !isDraft(file),
       });
       index();
+      for (const file of pages.values()) hideUnclaimedCommand(file);
     },
     configureServer(server) {
       if (source == null) return;
