@@ -20,7 +20,7 @@ export default defineConfig({
 `;
 
 export const configs = {
-  svelte: vite("{ svelte }", "@nativium/svelte/vite", "svelte()"),
+  svelte: vite("{ svelte }", "@sveltejs/vite-plugin-svelte", "svelte()"),
   react: vite("react", "@vitejs/plugin-react", "react()", TSX),
   vue: vite("vue", "@vitejs/plugin-vue", "vue()"),
   angular: vite("angular", "@analogjs/vite-plugin-angular", "angular()"),
@@ -28,7 +28,7 @@ export const configs = {
   preact: vite("preact", "@preact/preset-vite", "preact()", TSX),
   lit: PLAIN,
   typescript: PLAIN,
-  sveltekit: vite("{ sveltekit }", "@nativium/sveltekit/vite", "sveltekit()"),
+  sveltekit: vite("{ sveltekit }", "@sveltejs/kit/vite", "sveltekit()"),
   next: vite("vinext", "vinext", "vinext()"),
   nuxt: `import { nativium } from "@nativium/vite";
 
